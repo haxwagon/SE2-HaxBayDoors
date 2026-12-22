@@ -35,7 +35,7 @@ internal static class Hooks
 {
     internal static System.Reflection.FieldInfo? Renderer;
     static Feature feature=null!;
-    static readonly ConcurrentDictionary<Entity,BayDrive> active=new();
+    internal static readonly ConcurrentDictionary<Entity,BayDrive> active=new();
     internal static void Tick(){}
     public static void Declare()=>feature=Feature.Define("HaxBayDoors mechanisms",f=>{
         Renderer=f.NeedField(typeof(BlockRenderComponent),"_renderer");
@@ -138,6 +138,7 @@ internal sealed class BayDrive(PowerableBlockComponent block,BaySpec spec)
             .Any(p=>p.IsOwner(block.Grid.Entity,ids.LocalIdentity));
     }
     bool blocked,loaded;
+    internal float EventStroke=>loaded?Fraction:float.NaN;
     public void Simulate(Session session,long time,BlockSection.Ticket? ticket){
         if(!loaded){
             if(!Prepare(session)){

@@ -14,4 +14,4 @@ Mod/*/.*cache*
 Mod/*/*.bak
 Mod/*/*.user*
 Thumbs.db
-
+/HaxBayDoors.xml
