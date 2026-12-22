@@ -23,7 +23,13 @@
           "8ae04a4a-5c13-5707-b884-29f90ee7a99c",
           "2de15c8a-bcb8-59ab-962a-810eb5cc00d8",
           "ad9bcf7f-b4bb-52d1-a263-25152aa77d69",
-          "59d58b3c-3c05-5ecf-8893-cd9979048e02"
+          "59d58b3c-3c05-5ecf-8893-cd9979048e02",
+          "1185362a-7279-584b-8914-08cf1c3eb8e7",
+          "154d8a80-5f64-5d5f-998f-e48416cbd21e",
+          "7e276d8f-14e2-5135-a383-cce438e159d1",
+          "77b86316-7d2e-5308-b4eb-a25f39269b19",
+          "764fdc13-a374-5044-8442-fbf16e356179",
+          "8afd5bd2-5ec2-52b8-b43a-c531a7cfb4a0"
         ],
         "Changed": [
           {
@@ -36,9 +42,9 @@
               "Transform": {
                 "Transform": {
                   "Position": {
-                    "X": -1.125,
+                    "X": -1.0833333333333333,
                     "Y": 0.615,
-                    "Z": -2.125
+                    "Z": -2.875
                   },
                   "Orientation": {
                     "X": 0.70710678,
@@ -54,7 +60,7 @@
                 }
               },
               "Scale": {
-                "X": 0.32,
+                "X": 0.08,
                 "Y": 0.36,
                 "Z": 0.1
               }
@@ -70,9 +76,9 @@
               "Transform": {
                 "Transform": {
                   "Position": {
-                    "X": -0.885,
+                    "X": -0.9683333333333333,
                     "Y": -0.125,
-                    "Z": -2.125
+                    "Z": -2.875
                   },
                   "Orientation": {
                     "X": 0,
@@ -104,9 +110,9 @@
               "Transform": {
                 "Transform": {
                   "Position": {
-                    "X": -1.125,
+                    "X": -1.0833333333333333,
                     "Y": 0.615,
-                    "Z": 2.375
+                    "Z": 3.125
                   },
                   "Orientation": {
                     "X": 0.70710678,
@@ -122,7 +128,7 @@
                 }
               },
               "Scale": {
-                "X": 0.32,
+                "X": 0.08,
                 "Y": 0.36,
                 "Z": 0.1
               }
@@ -138,9 +144,9 @@
               "Transform": {
                 "Transform": {
                   "Position": {
-                    "X": -0.885,
+                    "X": -0.9683333333333333,
                     "Y": -0.125,
-                    "Z": 2.375
+                    "Z": 3.125
                   },
                   "Orientation": {
                     "X": 0,
@@ -172,9 +178,9 @@
               "Transform": {
                 "Transform": {
                   "Position": {
-                    "X": -1.375,
-                    "Y": -1.625,
-                    "Z": 0.375
+                    "X": -1.125,
+                    "Y": -2.125,
+                    "Z": 0.125
                   },
                   "Orientation": {
                     "X": 0,
@@ -206,9 +212,9 @@
               "Transform": {
                 "Transform": {
                   "Position": {
-                    "X": 1.375,
+                    "X": 1.3333333333333333,
                     "Y": 0.615,
-                    "Z": -2.125
+                    "Z": -2.875
                   },
                   "Orientation": {
                     "X": 0.70710678,
@@ -224,7 +230,7 @@
                 }
               },
               "Scale": {
-                "X": 0.32,
+                "X": 0.08,
                 "Y": 0.36,
                 "Z": 0.1
               }
@@ -240,9 +246,9 @@
               "Transform": {
                 "Transform": {
                   "Position": {
-                    "X": 1.135,
+                    "X": 1.2183333333333333,
                     "Y": -0.125,
-                    "Z": -2.125
+                    "Z": -2.875
                   },
                   "Orientation": {
                     "X": 0,
@@ -274,9 +280,9 @@
               "Transform": {
                 "Transform": {
                   "Position": {
-                    "X": 1.375,
+                    "X": 1.3333333333333333,
                     "Y": 0.615,
-                    "Z": 2.375
+                    "Z": 3.125
                   },
                   "Orientation": {
                     "X": 0.70710678,
@@ -292,7 +298,7 @@
                 }
               },
               "Scale": {
-                "X": 0.32,
+                "X": 0.08,
                 "Y": 0.36,
                 "Z": 0.1
               }
@@ -308,9 +314,9 @@
               "Transform": {
                 "Transform": {
                   "Position": {
-                    "X": 1.135,
+                    "X": 1.2183333333333333,
                     "Y": -0.125,
-                    "Z": 2.375
+                    "Z": 3.125
                   },
                   "Orientation": {
                     "X": 0,
@@ -342,9 +348,9 @@
               "Transform": {
                 "Transform": {
                   "Position": {
-                    "X": 1.625,
-                    "Y": -1.625,
-                    "Z": 0.375
+                    "X": 1.375,
+                    "Y": -2.125,
+                    "Z": 0.125
                   },
                   "Orientation": {
                     "X": 0,
@@ -356,6 +362,210 @@
                 "EulerHint": {
                   "X": 0,
                   "Y": -90,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.5,
+                "Y": 0.5,
+                "Z": 0.05
+              }
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 10,
+            "Value": {
+              "Name": "ConveyorBeamAEnd",
+              "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
+              "SupportingFracture": null,
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": 0.125,
+                    "Y": 0.375,
+                    "Z": -3.625
+                  },
+                  "Orientation": {
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 0,
+                    "W": 1
+                  }
+                },
+                "EulerHint": {
+                  "X": 0,
+                  "Y": 0,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.5,
+                "Y": 0.5,
+                "Z": 0.05
+              }
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 11,
+            "Value": {
+              "Name": "ConveyorBeamAOpening",
+              "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
+              "SupportingFracture": null,
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": 0.125,
+                    "Y": 0.375,
+                    "Z": -3.125
+                  },
+                  "Orientation": {
+                    "X": 0,
+                    "Y": 1,
+                    "Z": 0,
+                    "W": 0
+                  }
+                },
+                "EulerHint": {
+                  "X": 0,
+                  "Y": 180,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.5,
+                "Y": 0.5,
+                "Z": 0.05
+              }
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 12,
+            "Value": {
+              "Name": "ConveyorBeamAPit",
+              "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
+              "SupportingFracture": null,
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": 0.125,
+                    "Y": 0.125,
+                    "Z": -3.375
+                  },
+                  "Orientation": {
+                    "X": -0.70710678,
+                    "Y": 0,
+                    "Z": 0,
+                    "W": 0.70710678
+                  }
+                },
+                "EulerHint": {
+                  "X": -90,
+                  "Y": 0,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.5,
+                "Y": 0.5,
+                "Z": 0.05
+              }
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 13,
+            "Value": {
+              "Name": "ConveyorBeamBEnd",
+              "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
+              "SupportingFracture": null,
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": 0.125,
+                    "Y": 0.375,
+                    "Z": 3.875
+                  },
+                  "Orientation": {
+                    "X": 0,
+                    "Y": 1,
+                    "Z": 0,
+                    "W": 0
+                  }
+                },
+                "EulerHint": {
+                  "X": 0,
+                  "Y": 180,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.5,
+                "Y": 0.5,
+                "Z": 0.05
+              }
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 14,
+            "Value": {
+              "Name": "ConveyorBeamBOpening",
+              "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
+              "SupportingFracture": null,
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": 0.125,
+                    "Y": 0.375,
+                    "Z": 3.375
+                  },
+                  "Orientation": {
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 0,
+                    "W": 1
+                  }
+                },
+                "EulerHint": {
+                  "X": 0,
+                  "Y": 0,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.5,
+                "Y": 0.5,
+                "Z": 0.05
+              }
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 15,
+            "Value": {
+              "Name": "ConveyorBeamBPit",
+              "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
+              "SupportingFracture": null,
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": 0.125,
+                    "Y": 0.125,
+                    "Z": 3.625
+                  },
+                  "Orientation": {
+                    "X": -0.70710678,
+                    "Y": 0,
+                    "Z": 0,
+                    "W": 0.70710678
+                  }
+                },
+                "EulerHint": {
+                  "X": -90,
+                  "Y": 0,
                   "Z": 0
                 }
               },

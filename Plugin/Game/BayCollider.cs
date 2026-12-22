@@ -171,20 +171,28 @@ internal sealed class BayCollider
         world=session.SessionComponents.Components.OfType<IPhysics>().Single();
         var original=BlockPhysicsUtils.TryGetBlockCurrentCollider(block.Entity)??throw new InvalidOperationException("Bay frame missing");
         compound=(ICompoundCollider)world.Colliders.AllocateCollider<DynamicCompoundColliderArgs>(
-            new DynamicCompoundColliderArgs(4+spec.Parts,animated:true));
+            new DynamicCompoundColliderArgs(spec.FrameParts+spec.Parts,animated:true));
         try{
             // Replace the SDK closed barrier with fixed rails and live leaves.
             float depth=spec.Depth;
             foreach(float side in new[]{-1f,1f}){
-                void Rail(float x,float z,float width,float length,float reach){
-                    var centre=new Vector3(.125f+x,.125f+(.5f-reach)*.5f,.125f+z);
-                    var half=new Vector3(width,.5f+reach,length)*.5f;
+                void Rail(float x,float z,float width,float length,float reach,float top=.5f){
+                    var centre=new Vector3(.125f+x,.125f+(top-reach)*.5f,.125f+z);
+                    var half=new Vector3(width,top+reach,length)*.5f;
                     var corners=Enumerable.Range(0,8).Select(k=>new Vector3((k&1)==0?-half.X:half.X,
                         (k&2)==0?-half.Y:half.Y,(k&4)==0?-half.Z:half.Z));
                     compound.AddSubCollider(new Instance(Hull(corners),centre,Quaternion.Identity));
                 }
-                Rail(0,side*(spec.Span*.5f+.25f),2*spec.Edge,.5f,0);
-                Rail(side*(spec.Edge+.25f),0,.5f,spec.Span+1,depth);
+                float end=side*(spec.Span+spec.Beam)*.5f;
+                Rail(0,end,2*spec.Edge,spec.Beam,0);
+                Rail(side*(spec.Edge+spec.RailWidth/2),0,spec.RailWidth,spec.Span+2*spec.Beam,depth);
+                if(spec.Tools){
+                    float opening=spec.EndHalfWidth;
+                    foreach(float jamb in new[]{-1f,1f})
+                        Rail(jamb*(spec.Edge+opening)/2,end,spec.Edge-opening,spec.Beam,depth,0);
+                    if(depth>spec.EndHeight)
+                        Rail(0,end,opening*2,spec.Beam,depth,-spec.EndHeight);
+                }
             }
             var templates=new Dictionary<Guid,IPhysicsCollider>();
             shapes=new IPhysicsCollider[spec.Parts];

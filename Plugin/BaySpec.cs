@@ -3,14 +3,21 @@ namespace HaxBayDoors;
 
 internal sealed record BaySpec(bool Tools,Guid Housing,Guid Leaf,Guid Composition,bool Small)
 {
-    internal float Edge=>Small?1:1.5f;
-    internal float Depth=>Tools?2*Edge:0;
+    internal float Beam=>.5f;
+    internal float Span=>Small?6.5f:9;
+    internal float Edge=>Span/6;
+    internal float RailWidth=>(Small?1.25f:1.75f)-Edge;
+    internal float Depth=>Tools?(Small?2.5f:3):0;
+    internal float EndHalfWidth=>Edge+RailWidth-Beam;
+    internal float EndHeight=>2.5f;
+    internal int FrameParts=>!Tools?4:Depth>EndHeight?10:8;
     internal Vector3D PitCentre=>new(.125,.125-Depth*.5,.125);
-    internal int Span=>Small?5:9;
-    internal int Parts=>Tools?(Small?16:24):2;
+    internal float Pitch=>Edge/(Small?11:12);
+    internal float SkinScale=>RailWidth/.25f;
+    internal int Parts=>Tools?(Small?22:24):2;
     internal Vector3D PitHalf=>new(Edge+.0001,Depth*.5+.0001,Span*.5+.0001);
     internal Vector3D CrewHalf=>new(Edge+.1,Depth*.5+.3,Span*.5+.1);
-    internal float ClosedY=>Tools?.473f:.444f;
+    internal float ClosedY=>Tools?.462f:.5f-.056f*SkinScale;
     internal double HitClosed(Vector3D from,Vector3D to){
         var dz=to.Y-from.Y;
         if(Math.Abs(dz)<1e-9)return double.PositiveInfinity;
@@ -21,7 +28,7 @@ internal sealed record BaySpec(bool Tools,Guid Housing,Guid Leaf,Guid Compositio
     }
     internal float Duration=>Tools?4:3;
     internal Guid Model(int i)=>Leaf;
-    internal Vector3 Half=>Tools?new(.062f,.018f,Span*.5f-.003f):new(Edge*.5f+.032f,.056f,Span*.5f-.003f);
+    internal Vector3 Half=>Tools?new(Pitch*.5f-.0005f,.018f*SkinScale,Span*.5f-.003f):new(Edge*.5f+.032f*SkinScale,.056f*SkinScale,Span*.5f-.003f);
     internal Vector3[] Hull(int i)=>Enumerable.Range(0,8).Select(k=>new Vector3(
         (k&1)==0?-Half.X:Half.X,(k&2)==0?-Half.Y:Half.Y,(k&4)==0?-Half.Z:Half.Z)).ToArray();
     internal (Vector3 Offset,Quaternion Rotation) Pose(int i,float stroke){
@@ -29,13 +36,13 @@ internal sealed record BaySpec(bool Tools,Guid Housing,Guid Leaf,Guid Compositio
         float x,y,angle;
         if(!Tools){
             angle=stroke*MathF.PI/2;
-            x=Edge+.065f-Half.X*MathF.Cos(angle);
+            x=Edge+.065f*SkinScale-Half.X*MathF.Cos(angle);
             y=ClosedY+Half.X*MathF.Sin(angle);
         }else{
-            // Two trains of 125 mm slats. Travel distance follows the
+            // Two trains of equal-width slats. Travel distance follows the
             // centreline of the curved track and then the straight pocket.
-            const float r=.25f;
-            float run=(i%(Parts/2)+.5f)*.125f+(Edge+.713f)*stroke;
+            float r=.18f*SkinScale;
+            float run=(i%(Parts/2)+.5f)*Pitch+(Edge+.713f)*stroke;
             float bend=Math.Clamp(run-Edge,0,r*MathF.PI/2);
             angle=bend/r;
             x=Math.Min(Edge,run)+r*MathF.Sin(angle);

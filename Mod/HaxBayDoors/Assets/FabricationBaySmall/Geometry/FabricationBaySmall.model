@@ -89,7 +89,11 @@
       {
         "AssetReference": "{G}ae730689-09a4-5925-bac0-56a519cc6308",
         "UsedMaterials": [
-          "PaintedMetalColorable"
+          "BrushedMetal",
+          "PaintedMetalColorable",
+          "PaintedMetalDarker",
+          "PaintedMetalGrey",
+          "PaintedMetalYellow"
         ],
         "Transformations": {
           "Translation": {

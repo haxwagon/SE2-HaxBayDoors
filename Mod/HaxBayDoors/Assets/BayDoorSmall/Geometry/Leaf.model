@@ -70,6 +70,26 @@
       {
         "AssetReference": "{G}8edb4d0b-05d2-5a15-8f53-e5e8ea5ccb3f",
         "UsedMaterials": [
+          "PaintedMetalColorable",
+          "PaintedMetalGrey"
+        ],
+        "Transformations": {
+          "Translation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "Rotation": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "Scale": 1
+        }
+      },
+      {
+        "AssetReference": "{G}2dbc785e-f98d-535a-9a3c-67e74715f3ab",
+        "UsedMaterials": [
           "PaintedMetalGrey"
         ],
         "Transformations": {

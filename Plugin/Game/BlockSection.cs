@@ -119,7 +119,7 @@ internal sealed partial class BlockSection
         Add("Open",1);Add("Hold",2);Add("Close",3);
         if(spec.Tools){Add("Weld",4);Add("Grind",5);Add("Stop tools",6);}
         status=Label(t.State);
-        return new StackPanel{Spacing=6,Children={Label(spec.Tools?$"Fabrication bay · {2*spec.Edge} × {spec.Depth} × {spec.Span} m":$"Bay doors · {2*spec.Edge} × {spec.Span} m",19),status,buttons,
+        return new StackPanel{Spacing=6,Children={Label(spec.Tools?$"Fabrication bay · {2*spec.Edge:0.###} × {spec.Depth} × {spec.Span} m":$"Bay doors · {2*spec.Edge:0.###} × {spec.Span} m",19),status,buttons,
             Label(spec.Tools?"Load components through either port. Keep crew clear. Only fully open doors allow grinding a longer grid.":"Clear the outward swing. Press F on a yellow jamb switch to operate.",15)}};
     }
     static TextBlock Label(string text,int size=16)=>new(){

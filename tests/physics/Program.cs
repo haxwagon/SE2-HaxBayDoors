@@ -3,10 +3,19 @@ using Keen.VRage.Library.Mathematics;
 void Check(bool valid,string label){if(!valid)throw new InvalidOperationException(label);}
 Check(Bays.All.Values.Select(s=>(s.Small,s.Tools)).Distinct().Count()==4,"both bay types in both sizes");
 foreach(var spec in Bays.All.Values){
-    Check(spec.Edge==(spec.Small?1:1.5)&&spec.Span==(spec.Small?5:9),"opening dimensions");
-    Check(spec.Depth==(spec.Tools?(spec.Small?2:3):0),"depth matches width of working pit");
+    Check(spec.Edge==(spec.Small?6.5f/6:1.5f)&&spec.Span==(spec.Small?6.5f:9),"opening dimensions");
+    Check(Math.Abs(spec.Edge*6-spec.Span)<1e-6,"3:1 opening");
+    Check(spec.Beam==.5f,"half-meter end beams");
+    Check(spec.Span+2*spec.Beam==(spec.Small?7.5f:10),"outer frame length");
+    float cube=spec.Small?2:2.5f;
+    Check(spec.Edge-cube/2>=(spec.Small?.08333f:.25f)&&spec.Span/2-1.5f*cube>=(spec.Small?.25f:.75f),"three aligned cubes");
+    Check(2*(spec.Edge+spec.RailWidth)==(spec.Small?2.5:3.5),"outer frame width");
+    Check(spec.Depth==(spec.Tools?(spec.Small?2.5f:3):0),"pit depth");
+    if(spec.Tools)Check(Math.Abs(spec.Parts*spec.Pitch-2*spec.Edge)<1e-6,"full shutter coverage");
     Check(spec.PitHalf.X-spec.Edge<.001&&spec.PitHalf.Z-spec.Span*.5<.001,"bounded tools");
     if(spec.Tools){
+        Check(2*spec.EndHalfWidth==(spec.Small?1.5f:2.5f)&&spec.EndHeight==2.5f,"odd half-meter end openings");
+        Check(spec.FrameParts==(spec.Small?8:10),"stationary jamb and sill capacity");
         double centre=spec.PitCentre.Y-.125;
         Check(Math.Abs(centre+spec.PitHalf.Y-.0001)<1e-6,"tools stop at door plane");
         Check(Math.Abs(centre-spec.PitHalf.Y+spec.Depth+.0001)<1e-6,"tools stop at rear edge");
@@ -27,7 +36,12 @@ foreach(var spec in Bays.All.Values){
             foreach(var corner in spec.Hull(i)){
                 var world=p+Vector3.Transform(corner,q);
                 var v=world-new Vector3(.125f);
-                Check(Math.Abs(v.X)<=spec.Edge+.5&&Math.Abs(v.Z)<spec.Span*.5,"case and aperture");
+                Check(Math.Abs(v.X)<=spec.Edge+spec.RailWidth&&Math.Abs(v.Z)<spec.Span*.5,"case and aperture");
+                float inset=Math.Abs(v.X)-spec.Edge;
+                if(spec.Tools){
+                    Check(inset<.216f*spec.SkinScale&&v.Y<.492f,"slats clear housing and cover");
+                    if(v.Y<.12f)Check(inset>.152f*spec.SkinScale,"slats clear tool tray");
+                }else Check(inset<.127f*spec.SkinScale&&v.Y>.386f,"outward hinge clears rail");
                 Check((world-(prior+Vector3.Transform(corner,r))).Length()<.00271f,"sweep speed");
                 Check(v.Y>=0||spec.Tools&&Math.Abs(v.X)>=spec.Edge&&v.Y>-spec.Depth,"clear work volume and back");
                 if(t==1)Check(Math.Abs(v.X)>=spec.Edge,"full width when open");
@@ -40,7 +54,7 @@ foreach(var spec in Bays.All.Values){
             Check(spec.Obstruction(pair.Item1,pair.Item2,(j,t)=>j!=i||Math.Abs(t-.5f)>.003)==i,"obstruction stop");
         Check(spec.Obstruction(pair.Item1,pair.Item2,(i,t)=>true)==-1,"free travel");
     }
-    Console.WriteLine($"PASS {spec.Edge*2} × {spec.Span} m · {spec.Parts} moving parts · 1001 poses, open clearance, swing envelope and swept stops");
+    Console.WriteLine($"PASS {spec.Edge*2:0.###} × {spec.Span} m · {spec.Parts} moving parts · 1001 poses, open clearance, swing envelope and swept stops");
 }
 foreach(float stroke in new[]{0,.25f,.99999f,1})
 foreach(bool moving in new[]{true,false})foreach(bool whole in new[]{true,false})
