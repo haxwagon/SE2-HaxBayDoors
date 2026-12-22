@@ -1,0 +1,20 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "Game2": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.StreamedUI.Categories.BlockKindDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "1ffbe7e5-2533-57f5-8e3f-835d40c9020b",
+    "Name": "HaxBayDoors_BayDoorKind",
+    "Description": "HaxBayDoors_BayDoorDescription",
+    "OrderingPriority": 1,
+    "BlockGroups": [
+      {
+        "Key": "5ed5f8e2-6949-5cca-83ab-1da7e83cb995",
+        "Value": "1b1dcd51-2cac-5582-b118-9c3cfb820934"
+      }
+    ]
+  }
+}

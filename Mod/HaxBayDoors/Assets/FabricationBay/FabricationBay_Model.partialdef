@@ -1,0 +1,388 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "Game2": "4.1.1.97"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Definitions.PartialDefinitionDiff",
+  "$Value": {
+    "BaseDefinition": "f104e970-bdcc-4a09-892d-8cc96e039998",
+    "PartialDefinitionKind": "Copy",
+    "Manipulator": {
+      "Guid": "82321d4e-a712-589d-a024-53fbff93e01f",
+      "Model": "{G}c8478a2f-c827-5b53-af28-0880a36f4544",
+      "Dummies": {
+        "$DeltaEncoded": true,
+        "Keys": [
+          "11b1cd95-15f1-5766-bdbd-b2d33ce19da6",
+          "4f5447bd-5458-538b-bef2-6c8e055543a0",
+          "2b95e4dd-9a82-5b49-92c7-db67edbeea8b",
+          "17bc1daa-ee0b-5e7f-85fe-f19d2754e92f",
+          "d36f74bc-0671-5837-9fc3-afa970ecabc9",
+          "4864ac74-c245-535c-b852-901476cd74d2",
+          "8ae04a4a-5c13-5707-b884-29f90ee7a99c",
+          "2de15c8a-bcb8-59ab-962a-810eb5cc00d8",
+          "ad9bcf7f-b4bb-52d1-a263-25152aa77d69",
+          "59d58b3c-3c05-5ecf-8893-cd9979048e02"
+        ],
+        "Changed": [
+          {
+            "Kind": "Insert",
+            "Index": 0,
+            "Value": {
+              "Name": "BaySwitch-1_-1",
+              "Type": "b15d441f-88d0-4722-a377-7adfd75579e7",
+              "SupportingFracture": null,
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": -1.625,
+                    "Y": 0.615,
+                    "Z": -4.125
+                  },
+                  "Orientation": {
+                    "X": 0.70710678,
+                    "Y": 0,
+                    "Z": 0,
+                    "W": 0.70710678
+                  }
+                },
+                "EulerHint": {
+                  "X": 90,
+                  "Y": 0,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.32,
+                "Y": 0.36,
+                "Z": 0.1
+              }
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 1,
+            "Value": {
+              "Name": "BayInside-1_-1",
+              "Type": "b15d441f-88d0-4722-a377-7adfd75579e7",
+              "SupportingFracture": null,
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": -1.385,
+                    "Y": -0.125,
+                    "Z": -4.125
+                  },
+                  "Orientation": {
+                    "X": 0,
+                    "Y": -0.70710678,
+                    "Z": 0,
+                    "W": 0.70710678
+                  }
+                },
+                "EulerHint": {
+                  "X": 0,
+                  "Y": -90,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.32,
+                "Y": 0.32,
+                "Z": 0.1
+              }
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 2,
+            "Value": {
+              "Name": "BaySwitch-1_1",
+              "Type": "b15d441f-88d0-4722-a377-7adfd75579e7",
+              "SupportingFracture": null,
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": -1.625,
+                    "Y": 0.615,
+                    "Z": 4.375
+                  },
+                  "Orientation": {
+                    "X": 0.70710678,
+                    "Y": 0,
+                    "Z": 0,
+                    "W": 0.70710678
+                  }
+                },
+                "EulerHint": {
+                  "X": 90,
+                  "Y": 0,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.32,
+                "Y": 0.36,
+                "Z": 0.1
+              }
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 3,
+            "Value": {
+              "Name": "BayInside-1_1",
+              "Type": "b15d441f-88d0-4722-a377-7adfd75579e7",
+              "SupportingFracture": null,
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": -1.385,
+                    "Y": -0.125,
+                    "Z": 4.375
+                  },
+                  "Orientation": {
+                    "X": 0,
+                    "Y": -0.70710678,
+                    "Z": 0,
+                    "W": 0.70710678
+                  }
+                },
+                "EulerHint": {
+                  "X": 0,
+                  "Y": -90,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.32,
+                "Y": 0.32,
+                "Z": 0.1
+              }
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 4,
+            "Value": {
+              "Name": "Conveyor-1",
+              "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
+              "SupportingFracture": null,
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": -1.875,
+                    "Y": -2.625,
+                    "Z": 0.375
+                  },
+                  "Orientation": {
+                    "X": 0,
+                    "Y": 0.70710678,
+                    "Z": 0,
+                    "W": 0.70710678
+                  }
+                },
+                "EulerHint": {
+                  "X": 0,
+                  "Y": 90,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.5,
+                "Y": 0.5,
+                "Z": 0.05
+              }
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 5,
+            "Value": {
+              "Name": "BaySwitch1_-1",
+              "Type": "b15d441f-88d0-4722-a377-7adfd75579e7",
+              "SupportingFracture": null,
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": 1.875,
+                    "Y": 0.615,
+                    "Z": -4.125
+                  },
+                  "Orientation": {
+                    "X": 0.70710678,
+                    "Y": 0,
+                    "Z": 0,
+                    "W": 0.70710678
+                  }
+                },
+                "EulerHint": {
+                  "X": 90,
+                  "Y": 0,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.32,
+                "Y": 0.36,
+                "Z": 0.1
+              }
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 6,
+            "Value": {
+              "Name": "BayInside1_-1",
+              "Type": "b15d441f-88d0-4722-a377-7adfd75579e7",
+              "SupportingFracture": null,
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": 1.635,
+                    "Y": -0.125,
+                    "Z": -4.125
+                  },
+                  "Orientation": {
+                    "X": 0,
+                    "Y": 0.70710678,
+                    "Z": 0,
+                    "W": 0.70710678
+                  }
+                },
+                "EulerHint": {
+                  "X": 0,
+                  "Y": 90,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.32,
+                "Y": 0.32,
+                "Z": 0.1
+              }
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 7,
+            "Value": {
+              "Name": "BaySwitch1_1",
+              "Type": "b15d441f-88d0-4722-a377-7adfd75579e7",
+              "SupportingFracture": null,
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": 1.875,
+                    "Y": 0.615,
+                    "Z": 4.375
+                  },
+                  "Orientation": {
+                    "X": 0.70710678,
+                    "Y": 0,
+                    "Z": 0,
+                    "W": 0.70710678
+                  }
+                },
+                "EulerHint": {
+                  "X": 90,
+                  "Y": 0,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.32,
+                "Y": 0.36,
+                "Z": 0.1
+              }
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 8,
+            "Value": {
+              "Name": "BayInside1_1",
+              "Type": "b15d441f-88d0-4722-a377-7adfd75579e7",
+              "SupportingFracture": null,
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": 1.635,
+                    "Y": -0.125,
+                    "Z": 4.375
+                  },
+                  "Orientation": {
+                    "X": 0,
+                    "Y": 0.70710678,
+                    "Z": 0,
+                    "W": 0.70710678
+                  }
+                },
+                "EulerHint": {
+                  "X": 0,
+                  "Y": 90,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.32,
+                "Y": 0.32,
+                "Z": 0.1
+              }
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 9,
+            "Value": {
+              "Name": "Conveyor1",
+              "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
+              "SupportingFracture": null,
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": 2.125,
+                    "Y": -2.625,
+                    "Z": 0.375
+                  },
+                  "Orientation": {
+                    "X": 0,
+                    "Y": -0.70710678,
+                    "Z": 0,
+                    "W": 0.70710678
+                  }
+                },
+                "EulerHint": {
+                  "X": 0,
+                  "Y": -90,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.5,
+                "Y": 0.5,
+                "Z": 0.05
+              }
+            }
+          }
+        ],
+        "Removed": []
+      },
+      "BuildProgressModels": [
+        {
+          "Key": "aa4c2e59-3a3b-5664-86c9-02ce5ccdd8d6",
+          "Value": {
+            "BuildRatioLowerBound": 0,
+            "Model": "{G}c8478a2f-c827-5b53-af28-0880a36f4544",
+            "PartChanges": {
+              "_data": []
+            }
+          }
+        }
+      ]
+    },
+    "DefinitionType": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.Models.BlockModelComponentDefinition",
+    "PriorityOverride": false
+  }
+}

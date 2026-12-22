@@ -1,0 +1,21 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "VRage": "4.1.1.97",
+    "System.Runtime": "1.0.0.0"
+  },
+  "$Type": "VRage:Keen.VRage.Library.Localization.CultureInfoAssetDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "2734c848-0df0-5ead-aa0a-fa1464054ab1",
+    "CultureId": "f59b9226-51d4-4fe7-9479-dfd24c60a387",
+    "Resources": [
+      {
+        "Key": "25c350e0-2946-5595-8235-7d691a1a299c",
+        "Value": {
+          "ContentId": "HaxBayDoorLabels",
+          "Asset": "{G}94359cdd-b60f-5fa2-a6a7-ad30a7c7877e"
+        }
+      }
+    ]
+  }
+}

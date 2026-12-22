@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.blend binary
+*.fbx binary
+*.png binary
+*.webp binary
+*.bin binary
+*.vrm binary
+HaxHarvest.html linguist-generated=true
+Plugin/Meals.g.cs linguist-generated=true
+botany/runtime/PlantMesh.cs linguist-generated=true
+Plugin/Catalog.g.cs linguist-generated=true
+Plugin/Game/Content.g.cs linguist-generated=true

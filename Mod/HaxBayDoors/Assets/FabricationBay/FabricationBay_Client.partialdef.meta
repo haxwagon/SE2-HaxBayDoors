@@ -1,0 +1,12 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "VRage": "4.1.1.97",
+    "System.Runtime": "1.0.0.0"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Metafiles.MetaData",
+  "$Value": {
+    "AssetID": "1bfb5274-04ef-55b4-a90d-e7895297f0a3",
+    "InternalItems": []
+  }
+}

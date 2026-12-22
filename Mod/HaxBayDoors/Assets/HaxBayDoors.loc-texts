@@ -1,0 +1,15 @@
+{
+  "HaxBayDoorsGroup": "HaxBayDoors · Bay doors",
+  "HaxBayDoors_BayDoorName": "Outward Bay Doors · 3 × 9 m",
+  "HaxBayDoors_BayDoorDescription": "Two outward-opening leaves. Allow swing clearance. Operate at the jamb or in the Control Panel.",
+  "HaxBayDoors_BayDoorInventoryName": "Outward Bay Doors · 3 × 9 m · Components",
+  "HaxBayDoors_FabricationBayName": "Fabrication Bay · 3 × 9 m",
+  "HaxBayDoors_FabricationBayDescription": "2 m deep for the 2 × 5 m opening, 3 m for the 3 × 9 m opening. Build your own end walls and back. Open fully to grind longer workpieces.",
+  "HaxBayDoors_FabricationBayInventoryName": "Fabrication Bay · 3 × 9 m · Components",
+  "HaxBayDoors_BayDoorKind": "Outward Bay Doors",
+  "HaxBayDoors_BayDoorSmallName": "Outward Bay Doors · 2 × 5 m",
+  "HaxBayDoors_BayDoorSmallInventoryName": "Outward Bay Doors · 2 × 5 m · Components",
+  "HaxBayDoors_FabricationBayKind": "Fabrication Bay",
+  "HaxBayDoors_FabricationBaySmallName": "Fabrication Bay · 2 × 5 m",
+  "HaxBayDoors_FabricationBaySmallInventoryName": "Fabrication Bay · 2 × 5 m · Components"
+}
