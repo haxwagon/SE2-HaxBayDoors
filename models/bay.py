@@ -5,7 +5,7 @@ from math import sin,cos
 from mathutils import Vector
 sys.path.insert(0,str(Path(__file__).parent))
 import sdk
-from variants import beam_ports,dimensions,generate
+from variants import beam_ports,dimensions,generate,side_port_z
 W,G,D,Y,C,L,E='PaintedMetalColorable','PaintedMetalGrey','PaintedMetalDarker','PaintedMetalYellow','BrushedMetal','EmissiveWhite','EmissiveGreen'
 colors={W:(.74,.8,.84),G:(.16,.23,.3),D:(.028,.047,.066),Y:(1,.54,.02),C:(.49,.57,.62),L:(.44,.95,1),E:(.23,1,.32)}
 def icon(path,parts):
@@ -43,7 +43,7 @@ def icon(path,parts):
         lamp=bpy.context.object;lamp.data.energy=4.2
         lamp.rotation_euler=Vector((1,-.45,-.61)).to_track_quat('-Z','Y').to_euler()
         bpy.ops.render.render(write_still=True)
-        if fab:
+        if fab and not short:
             lamp.rotation_euler=Vector((-1,.32,-.45)).to_track_quat('-Z','Y').to_euler()
             cam.location=Vector((1.33,-.65,-.87))
             cam.rotation_euler=(Vector((-edge-.06,0,.1-depth/2))-cam.location).to_track_quat('-Z','Y').to_euler()
@@ -101,6 +101,17 @@ def model(mode,lod):
             for i in range(1,7):
                 f.append((a,a+i,a+i+1));m.append(c)
         def plate(x,t,w,d,cut,base,h,b,c):
+            # Tiny inset screws and stripes sit on the shutter skin. Keep their
+            # silhouette and material without buried sidewalls at each detail.
+            if not lod and w<.3:
+                if w<.04:
+                    k=len(v)
+                    for a,l in ((-1,-1),(1,-1),(1,1),(-1,1)):
+                        v.append(point(x+a*w/2,t+l*d/2,h))
+                    f.extend([(k,k+1,k+2),(k,k+2,k+3)])
+                    m.extend([c,c])
+                else:fill(ring(w,d,cut,h,x,t),c)
+                return
             lower=ring(w,d,cut,base,x,t)
             if not lod and w>.12 and h-base>b+.0003:
                 shoulder=ring(w,d,cut,h-b,x,t)
@@ -150,14 +161,17 @@ def model(mode,lod):
             panel(point,-edge,-.25,-.25,.25)
             panel(point,.25,edge,-.25,.25)
             socket(point)
-    def sidewall(j,top):
+    def sidewall(j):
         def point(u,t,h):
-            return (offset+j*(edge+rail+h),-offset-port_z+j*u,offset+.25-depth+t)
-        left,right=j*port_z-length/2,j*port_z+length/2
-        panel(point,left,-.25,-.25,.25)
-        panel(point,.25,right,-.25,.25)
-        panel(point,left,right,.25,top+depth-.25)
-        socket(point)
+            return (offset+j*(edge+rail+h),-offset+j*u,offset+t)
+        half=length/2
+        panel(point,-half,half,.5-depth,0)
+        for y in (.25-depth,.25):
+            center=-j*port_z
+            panel(point,-half+.5,center-.25,y-.25,y+.25)
+            panel(point,center+.25,half-.5,y-.25,y+.25)
+            for x in (-half+.25,center,half-.25):
+                socket(lambda u,t,h:point(x+u,y+t,h))
     def tool(s,y,z,grind):
         # Shorten the cartridges along their local depth axis only. The
         # blades, torch heads and recessed panels retain their face dimensions.
@@ -253,7 +267,7 @@ def model(mode,lod):
         if fab:
             box(W,j*(edge+.233),(.492-depth)/2,0,.034,depth+.492,length,outer=j)
             box(G,j*(edge+.142),(.117-depth)/2,0,.02,depth+.117,span)
-            box(W,j*(edge+.125),.496,0,.25,.008,length,.005)
+            box(W,j*(edge+.125),.496,0,.25,.008,length,outer=j)
             box(C,j*(edge+.066),.113,0,.132,.014,span,.004)
             box(G,j*(edge+.017),.049,0,.034,.111,span,.005)
             for end in (-1,1):
@@ -360,7 +374,7 @@ def model(mode,lod):
                 else:leaf(j*(halfLeaf+.001*scale),closed_y)
             if fab:crossbeam(j)
             else:box(W,0,.25,j*(span+beam)/2,edge*2,.5,beam,.007)
-            if fab:sidewall(j,.5 if lod>=2 else .492)
+            if fab:sidewall(j)
             if lod>=2 or (lod==1 and mode=='frame' and not fab):
                 box(W,(edge+rail/2)*j,(.5-depth)/2,0,rail,.5+depth,length,outer=j if fab else 0)
                 if lod==1:box(G,(edge+rail/2)*j,.001,0,.14,.004,length-.2)
@@ -391,18 +405,22 @@ def model(mode,lod):
 def shape(cx,cy,cz,x,y,z,local=False):
     return ([0,0,0] if local else [.125]*3,[(cx+u*x/2,cy+k*y/2,cz+l*z/2) for k in (-1,1) for u,l in ((-1,1),(1,1),(1,-1),(-1,-1))])
 generate()
-for key in ['BayDoor','FabricationBay','BayDoorSmall','FabricationBaySmall']:
+for key in [base+length_tag+size_tag for length_tag in ('','Short')
+            for size_tag in ('','Small') for base in ('BayDoor','FabricationBay')]:
+    short='Short' in key
+    if '--short-only' in sys.argv and not short:continue
     if '--only' in sys.argv and key!=sys.argv[sys.argv.index('--only')+1]:continue
     fab=key.startswith('FabricationBay')
+    if '--fabrication-only' in sys.argv and not fab:continue
     small=key.endswith('Small')
-    width,span,rail,beam,pit=dimensions(small)
+    width,span,rail,beam,pit=dimensions(small,short)
     edge=width/2
     scale=rail/.25
-    port_z=0 if small else .25
+    port_z=side_port_z(span,beam)
     closed_y=.462 if fab else .5-.056*scale
     slats=11 if small else 12
     pitch=edge/slats
-    rows=3 if small else 4
+    rows=round((span-1)/2)
     tile=span/(2*rows+1)
     length=span+2*beam
     leafWidth=edge+.064*scale
@@ -424,7 +442,9 @@ for key in ['BayDoor','FabricationBay','BayDoorSmall','FabricationBaySmall']:
     walls.extend(shape(*part) for part in returns)
     closed=[model('closed',i) for i in ((0,1,2,3,4) if fab else (0,1,2,4))]
     frame=[model('frame',i) for i in ((0,1,2,3,4) if fab else (0,1,3))]
-    leaf=[model('leaf',i) for i in ((0,2) if fab else (0,1,2,3))]
+    # The shortest outward panel falls into the SDK's three-level size class.
+    leaf_levels=(0,2) if fab else (0,1,3) if short and small else (0,1,2,3)
+    leaf=[model('leaf',i) for i in leaf_levels]
     # A solid closed barrier remains until the moving assembly is installed.
     sdk.build(folder,key,closed,walls+[shape(0,closed_y,0,2*edge,(.036 if fab else .112)*scale,span)])
     sdk.build(folder,'Frame',frame,walls)

@@ -2,9 +2,13 @@
 namespace HaxBayDoors;
 internal static class Bays {
     public static readonly Dictionary<Guid,BaySpec> All=new(){
-        [new("ac6825e3-3e00-5a00-ba20-5e4bbf1bc7aa")]=new(false,new("78875ec0-34c9-5f91-beca-43d728b48736"),new("3935a9ef-319c-5d30-9279-cc138a4148b8"),new("9265bea4-7b9d-5321-90c5-5965f2224265"),false),
-        [new("ec6eae8f-ce65-57ba-b593-00d2dc0418fe")]=new(false,new("c59ade12-bd9e-5621-9d86-b3cc51e82b4a"),new("143f2464-6c4d-5a96-b6d1-763f49777c21"),new("b0c329f5-e26a-566b-9067-b7eef53688f7"),true),
-        [new("29f27b93-f58f-591f-818c-1c4bef89d05d")]=new(true,new("9d0721f7-e68c-5eb2-9bff-089ef780be74"),new("a05a3507-49f4-5049-a39e-3fb6d681de69"),new("deeb6183-da80-56c5-a231-8d3876cef170"),false),
-        [new("998f1857-a809-5cca-8421-6f4d3e984637")]=new(true,new("d136e199-fc1c-5c3a-bec7-4445f32f56cd"),new("bf2593b6-ea88-5515-8515-c3d052a048d8"),new("98064267-f8cd-5230-9964-fd8f2a88e5be"),true),
+        [new("ac6825e3-3e00-5a00-ba20-5e4bbf1bc7aa")]=new(false,new("78875ec0-34c9-5f91-beca-43d728b48736"),new("3935a9ef-319c-5d30-9279-cc138a4148b8"),new("9265bea4-7b9d-5321-90c5-5965f2224265"),false,false),
+        [new("ec6eae8f-ce65-57ba-b593-00d2dc0418fe")]=new(false,new("c59ade12-bd9e-5621-9d86-b3cc51e82b4a"),new("143f2464-6c4d-5a96-b6d1-763f49777c21"),new("b0c329f5-e26a-566b-9067-b7eef53688f7"),true,false),
+        [new("29f27b93-f58f-591f-818c-1c4bef89d05d")]=new(true,new("9d0721f7-e68c-5eb2-9bff-089ef780be74"),new("a05a3507-49f4-5049-a39e-3fb6d681de69"),new("deeb6183-da80-56c5-a231-8d3876cef170"),false,false),
+        [new("998f1857-a809-5cca-8421-6f4d3e984637")]=new(true,new("d136e199-fc1c-5c3a-bec7-4445f32f56cd"),new("bf2593b6-ea88-5515-8515-c3d052a048d8"),new("98064267-f8cd-5230-9964-fd8f2a88e5be"),true,false),
+        [new("3444f13f-bba5-5843-b1e3-974d75dfb827")]=new(false,new("ee1fda38-f67f-55c6-bfab-e3a2f3723f17"),new("978eef96-d80a-5718-b8fe-c4044da8a8d5"),new("742eb062-8409-506f-9927-28c88a343ac1"),false,true),
+        [new("4b2c818c-eedf-5ffc-b330-d5df5e5ff447")]=new(false,new("10707f2b-f5aa-598b-9293-44100722178b"),new("922bd4ff-f2a5-55d8-be6e-985adc830ac0"),new("da91bd9f-d002-55c4-8946-705b0774b2b2"),true,true),
+        [new("c8ab3dfe-e358-5241-8ced-da34a287425d")]=new(true,new("14e9ceff-d8cb-57be-a8cb-8ed851fce50b"),new("78d2bb86-efd8-5a7f-ac84-bc648b07712e"),new("fa9afc90-4be5-5374-aa2f-9c07ba4694b7"),false,true),
+        [new("de83244a-3f84-5e3a-bd83-75f9c59bbba3")]=new(true,new("1ab9150f-3062-5f5a-aa26-010f9cdd1cb7"),new("54117d01-32a1-5fd0-b097-9157ba59c467"),new("343822e4-db62-5d49-9b52-2b08c3cc34a2"),true,true),
     };
 }

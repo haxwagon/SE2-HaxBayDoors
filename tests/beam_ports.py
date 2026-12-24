@@ -2,21 +2,34 @@ import bpy, json
 from pathlib import Path
 from mathutils import Vector
 root=Path(__file__).resolve().parents[1]/'Mod/HaxBayDoors/Assets'
-for key in ('FabricationBay','FabricationBaySmall'):
+def load_mesh(path):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.import_scene.fbx(filepath=str(path))
+    obj=next(o for o in bpy.context.scene.objects if o.type=='MESH')
+    bpy.context.view_layer.update()
+    return obj
+
+def footprint(obj):
+    bounds=[obj.matrix_world@Vector(corner) for corner in obj.bound_box]
+    return [(min(v[i] for v in bounds),max(v[i] for v in bounds)) for i in (0,1)]
+
+for key in ('FabricationBay','FabricationBaySmall','FabricationBayShort','FabricationBayShortSmall'):
     folder=root/key
+    door=key.replace('FabricationBay','BayDoor')
     d=json.loads((folder/(key+'_Model.partialdef')).read_text())['$Value']['Manipulator']['Dummies']
     ports=[entry['Value'] for entry in d['Changed'] if entry['Value']['Name'].startswith('Conveyor')]
-    assert len(ports)==8
+    assert len(ports)==18
     for mode in (key,'Frame'):
         for lod in ('','_LOD1','_LOD2'):
-            bpy.ops.wm.read_factory_settings(use_empty=True)
-            bpy.ops.import_scene.fbx(filepath=str(folder/'Geometry'/(mode+lod+'.fbx')))
-            obj=next(o for o in bpy.context.scene.objects if o.type=='MESH')
-            bpy.context.view_layer.update()
-            width,length=(2.5,7.5) if key.endswith('Small') else (3.5,10)
-            bounds=[obj.matrix_world@Vector(corner) for corner in obj.bound_box]
-            for axis,size in enumerate((width,length)):
-                assert abs(max(v[axis] for v in bounds)-min(v[axis] for v in bounds)-size)<.0001,(key,mode,lod,size)
+            door_mode=door if mode==key else 'Frame'
+            door_bounds=footprint(load_mesh(root/door/'Geometry'/(door_mode+lod+'.fbx')))
+            obj=load_mesh(folder/'Geometry'/(mode+lod+'.fbx'))
+            small=key.endswith('Small')
+            short='Short' in key
+            width,length=(2.5,5 if short else 7.5) if small else (3.5,6.5 if short else 10)
+            for (lo,hi),(a,b),size in zip(footprint(obj),door_bounds,(width,length)):
+                assert abs(hi-lo-size)<.0001,(key,mode,lod,size)
+                assert abs(lo-a)<.0001 and abs(hi-b)<.0001,(door,mode,lod,lo,hi,a,b)
             def sample(p,n):
                 inv=obj.matrix_world.inverted()
                 ok,hit,norm,idx=obj.ray_cast(inv@(p+n*.05),inv.to_3x3()@(-n))
@@ -49,11 +62,19 @@ for key in ('FabricationBay','FabricationBaySmall'):
                     for dx in (-.6,0,.6):
                         assert sample(p+Vector((dx,0,.5)), -n)==(0,'PaintedMetalColorable')
             if mode=='Frame':
-                # Travel through the entire opening at the corners of a centered three-cube load.
+                # Check the corners of each supported centered load.
                 cube=2 if key.endswith('Small') else 2.5
                 inv=obj.matrix_world.inverted()
                 for x in (-cube/2,0,cube/2):
-                    for z in (-1.5*cube,0,1.5*cube):
+                    half_load=(1 if short else 1.5)*cube
+                    # A 4 m load touches both beam faces in the shortest frame.
+                    # Probe just inside the opening and just inside each beam.
+                    if small and short:
+                        for sign in (-1,1):
+                            origin=Vector((.125+x,-.125-sign*(half_load+.001),1))
+                            assert obj.ray_cast(inv@origin,inv.to_3x3()@Vector((0,0,-1)))[0],(key,mode,lod,x,sign)
+                        half_load-=.001
+                    for z in (-half_load,0,half_load):
                         origin=Vector((.125+x,-.125-z,1))
                         assert not obj.ray_cast(inv@origin,inv.to_3x3()@Vector((0,0,-1)))[0],(key,mode,lod,x,z)
             for end in (-1,1):
@@ -63,4 +84,4 @@ for key in ('FabricationBay','FabricationBaySmall'):
                         p=Vector((.125-width/2+col*.5+.25,-.125+end*(length/2+.05),.125-row*.5-.25))
                         hit=obj.ray_cast(inv@p,inv.to_3x3()@Vector((0,-end,0)),distance=.55)
                         assert not hit[0],(key,end,col,row)
-            print('PASS',key,mode,lod,'end openings, 8 port profiles and smooth exterior')
+            print('PASS',key,mode,lod,'end openings, 18 port profiles and smooth exterior')

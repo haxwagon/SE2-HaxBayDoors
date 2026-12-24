@@ -27,6 +27,7 @@ internal sealed class Workshop
 {
     Entity? target;
     int mode;
+    internal int Mode=>mode==4?0:mode==5?1:2;
     long due;
     internal string Status {get;private set;}="Tools off";
     internal void Stop(string reason){mode=0;target=null;Status=reason;}

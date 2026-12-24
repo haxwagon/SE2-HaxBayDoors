@@ -64,6 +64,7 @@ public class HaxBayDoorsPlugin : IPlugin, IDisposable
     {
         _disposed = true;
         _timer.Dispose();
+        Game.Hooks.Stop();
         Log.Close();
     }
 }

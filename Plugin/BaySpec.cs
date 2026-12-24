@@ -1,11 +1,12 @@
 using Keen.VRage.Library.Mathematics;
 namespace HaxBayDoors;
 
-internal sealed record BaySpec(bool Tools,Guid Housing,Guid Leaf,Guid Composition,bool Small)
+internal sealed record BaySpec(bool Tools,Guid Housing,Guid Leaf,Guid Composition,bool Small,bool Short)
 {
     internal float Beam=>.5f;
-    internal float Span=>Small?6.5f:9;
-    internal float Edge=>Span/6;
+    internal float Span=>Small?(Short?4f:6.5f):(Short?5.5f:9f);
+    // Only the longitudinal span changes. The hinges and roller track retain their cross-section.
+    internal float Edge=>Small?6.5f/6:1.5f;
     internal float RailWidth=>(Small?1.25f:1.75f)-Edge;
     internal float Depth=>Tools?(Small?2.5f:3):0;
     internal float EndHalfWidth=>Edge+RailWidth-Beam;

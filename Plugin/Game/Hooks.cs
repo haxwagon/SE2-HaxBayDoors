@@ -28,6 +28,7 @@ using Keen.VRage.Core.Game.Utils;
 using Keen.VRage.DCS.Scenes;
 using Keen.VRage.DCS.Components;
 using System.Collections.Concurrent;
+using System.Runtime.CompilerServices;
 
 namespace HaxBayDoors.Game;
 [FeatureDeclarations]
@@ -36,7 +37,18 @@ internal static class Hooks
     internal static System.Reflection.FieldInfo? Renderer;
     static Feature feature=null!;
     internal static readonly ConcurrentDictionary<Entity,BayDrive> active=new();
-    internal static void Tick(){}
+    // Optional in-process telemetry. Framework and game types only, no assembly
+    // reference to a consumer. The weak keys cannot retain unloaded grids.
+    const string Apertures="SE2.HaxBayDoors.Server.OpenFraction.v1";
+    internal static readonly ConditionalWeakTable<Entity,StrongBox<float>> Fractions=new();
+    internal static void Tick(){
+        if(feature?.On!=true){Stop();return;}
+        if(!ReferenceEquals(AppContext.GetData(Apertures),Fractions))
+            AppContext.SetData(Apertures,Fractions);
+    }
+    internal static void Stop(){
+        if(ReferenceEquals(AppContext.GetData(Apertures),Fractions))AppContext.SetData(Apertures,null);
+    }
     public static void Declare()=>feature=Feature.Define("HaxBayDoors mechanisms",f=>{
         Renderer=f.NeedField(typeof(BlockRenderComponent),"_renderer");
         BayCollider.Define(f);
@@ -59,7 +71,10 @@ internal static class Hooks
         }catch(Exception ex){Feature.HookFailed(typeof(Hooks),nameof(Added),ex);}
     }
     static void Removed(CubeBlockComponent __instance){
-        try{if(active.TryRemove(__instance.Entity,out var drive))drive.Release();}
+        try{
+            Fractions.Remove(__instance.Entity);
+            if(active.TryRemove(__instance.Entity,out var drive))drive.Release();
+        }
         catch(Exception ex){Feature.HookFailed(typeof(Hooks),nameof(Removed),ex);}
     }
     static void ReleaseGrid(GridRenderComponent __instance){
@@ -83,24 +98,26 @@ internal static class Hooks
             var session=sim?server:client;
             var time=session.Get<IGameTime>();
             if(time.DeltaTime!=UpdateTime.TIME_PER_FRAME||session.TryGet<ILoadingPhase>()?.SyncLoading==true)return;
-            Entity? selected=null;
-            var ticket=BlockSection.Active;
+            Dictionary<Entity,BlockSection.Ticket>? selected=null;
+            var tickets=BlockSection.Active;
             if(sim){
                 var player=server.TryGet<IInProcessClientProvider>();
                 var ids=server.SessionComponents.Components.OfType<IdentitiesSessionComponent>().FirstOrDefault();
                 if(player==null||ids==null||!ids.LocalIdentity.IsValid()||ids.GetClientIds().Any(id=>id!=player.LocalClientId))return;
-                if(ticket!=null){
+                BlockSection.RunNative(server);
+                if(tickets!=null)selected=new(tickets.Length);
+                if(tickets!=null)foreach(var ticket in tickets){
                     var target=server.SessionComponents.Components.OfType<SinglePlayerSecureEntityIdsSessionComponent>().FirstOrDefault()?.TryGetEntity(ticket.Id,null);
                     if(target?.TryGet<CubeBlockComponent>() is {} b&&server.SessionComponents.Components.OfType<PermissionsSessionComponent>().Any(p=>p.IsOwner(b.Grid.Entity,ids.LocalIdentity))){
                         Added(b);
-                        selected=target;
+                        selected![target]=ticket;
                     }
                     else ticket.State="Select an owned bay in single player.";
                 }
             }
             foreach(var (entity,d) in active){
                 if(entity.Scene!=__instance||!__instance.IsEntityAlive(entity.DEntity))continue;
-                if(sim)d.Simulate(server,time.FrameTime.Ticks,entity==selected?ticket:null);
+                if(sim)d.Simulate(server,time.FrameTime.Ticks,selected?.GetValueOrDefault(entity));
                 else{
                     d.Server??=session.SessionComponents.Components.OfType<IInProcessReplicationPairingProvider>().FirstOrDefault()?.GetPairedObject(entity);
                     if(d.Server!=null&&active.TryGetValue(d.Server,out var src))d.Show(client,src.Fraction);
@@ -113,6 +130,7 @@ internal sealed class BayDrive(PowerableBlockComponent block,BaySpec spec)
 {
     public Entity? Server;
     public volatile float Fraction;
+    readonly StrongBox<float> aperture=new(float.NaN);
     long last;
     BlockModelRenderer? owner;
     RenderId ownerId;
@@ -149,6 +167,9 @@ internal sealed class BayDrive(PowerableBlockComponent block,BaySpec spec)
                 if(!shape!.Move(state.Fraction,false))return;
                 Fraction=state.Fraction;direction=state.Direction;
             }
+            // Publish only after the saved pose and its collision are restored.
+            aperture.Value=Fraction;
+            Hooks.Fractions.AddOrUpdate(block.Entity,aperture);
             loaded=true;
         }
         int op=ticket==null?0:Interlocked.Exchange(ref ticket.Order,0);
@@ -170,6 +191,8 @@ internal sealed class BayDrive(PowerableBlockComponent block,BaySpec spec)
         if(ticket!=null){
             string motion=!ready?"Power or construction required":blocked?$"{shape?.Blocker} blocked":
                 direction>0?"Opening":direction<0?"Closing":Fraction==1?"Open":Fraction==0?"Closed":"Held";
+            ticket.Motion=direction>0?0:direction<0?2:Fraction==1?0:Fraction==0?2:1;
+            ticket.Tools=station.Mode;
             ticket.State=$"{motion} · {Fraction:P0} open"+(spec.Tools?"\n"+station.Status:"");
         }
         if(time==last||!ready)return;
@@ -180,6 +203,7 @@ internal sealed class BayDrive(PowerableBlockComponent block,BaySpec spec)
         blocked=!shape!.Move(next,true);
         if(!blocked){
             Fraction=next;
+            Volatile.Write(ref aperture.Value,next);
             if(next==0||next==1)direction=0;
             BaySave.Publish(block.Entity,new(next,direction));
         }

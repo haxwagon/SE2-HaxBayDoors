@@ -2,24 +2,24 @@
 
 ## Frame geometry
 
-Each end beam is 0.5 m thick and 0.5 m deep. Subtract both beams from the overall length, then divide the clear length by three to get the opening width. The outer widths span five and seven half-meter cells, so a small conveyor fits on the centerline. Keep the full beam thickness in both the static and moving collision models.
+Each end beam is 0.5 m thick and 0.5 m deep. Keep the full beam thickness in both the static and moving collision models. The standard opening has a 3:1 aspect ratio. Short bays preserve width, pit depth, hinge geometry and roller travel. Side conveyors sit at the midpoint on 6.5 m and 7.5 m frames and at +0.25 m on 5 m and 10 m frames to match the half-meter grid.
 
-- Small frame 2.5 × 7.5 m, opening 13/6 × 6.5 m and jambs 1/6 m thick.
-- Large frame 3.5 × 10 m, opening 3 × 9 m and jambs 0.25 m thick.
+- Small frames are 2.5 m wide and 5 or 7.5 m long. The opening is 13/6 m wide and 4 or 6.5 m long, with 1/6 m jambs.
+- Large frames are 3.5 m wide and 6.5 or 10 m long. The opening is 3 m wide and 5.5 or 9 m long, with 0.25 m jambs.
 
 ### Bay doors
 
-Two rigid 6.5 m or 9 m leaves meet down the centre. Each swings outward by 90° on its long edge. Allow a 1.5 m swing radius plus skin and hinge clearance. Recess the hinges into the jambs so the open leaves leave the full aperture clear. Include a perimeter gasket and a mating centre seal. Future pressure support should register a sealed boundary only while both leaves are fully seated and intact.
+Two rigid leaves span the clear length and meet down the centre. Each swings outward by 90° on its long edge. Allow a 1.5 m swing radius plus skin and hinge clearance. Recess the hinges into the jambs so the open leaves leave the full aperture clear. Include a perimeter gasket and a mating centre seal. Future pressure support should register a sealed boundary only while both leaves are fully seated and intact.
 
 ### Fabrication bay
 
-The end jambs widen to one 0.5 m cell each under the beams. This leaves 3 × 5 cells for infill on the small bay and 5 × 5 cells above a single-cell sill on the large bay. Both end frames stay outside the tool volume. A single recessed port profile serves all eight attachment faces.
+The end jambs widen to one 0.5 m cell each under the beams. This leaves 3 × 5 cells for infill on the small bay and 5 × 5 cells above a single-cell sill on the large bay. Both end frames stay outside the tool volume. A single recessed port profile serves all 18 attachment faces, with three sockets on each beam and two rows of three facing outward on each tool wall.
 
-The working pits measure 13/6 × 2.5 × 6.5 m and 3 × 3 × 9 m (width × depth × length). Leave the entire opposite face open, including collision and tool targeting. Players can mount their own deck, magnetic restraints and other hardware there. No built-in floor or clamp. Even after pressure support arrives, sealing this version will require a player-built back and ends.
+The working pit spans the clear opening and extends 2.5 m deep on small bays or 3 m on large bays. Leave the entire opposite face open, including collision and tool targeting. Players can mount their own deck, magnetic restraints and other hardware there. No built-in floor or clamp. Even after pressure support arrives, sealing this version will require a player-built back and ends.
 
 Two segmented leaves follow 0.12 m or 0.18 m radius tracks into the long walls. Each half stows in the matching 2.5 m or 3 m wall. Keep the bend outside the opening and the storage tracks behind the tool faces. Check the moving joints at the corner against a 2.5 m wide load. Only the doors move.
 
-Use a fixed array of recessed tool heads along each long wall. A starting layout of nine columns and three rows per wall puts opposing heads on a 1 m pitch. The farthest point in a nominal cell lies about 1.66 m from the nearest head. Validate actual coverage against the game’s block and projection targeting. Clip work to the pit even where neighbouring heads overlap and process a given block only once per work cycle.
+Each wall has three rows of recessed tool heads. Both short sizes have five columns. Standard bays have seven columns for small and nine for large. Validate actual coverage against the game’s block and projection targeting. Clip work to the pit even where neighbouring heads overlap and process a given block only once per work cycle.
 
 ## Operation
 

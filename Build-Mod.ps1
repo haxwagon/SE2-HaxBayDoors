@@ -94,7 +94,7 @@ function Assert-Output([string]$File) {
 }
 
 $keys=Get-ChildItem "$package/Assets" -Directory
-if($keys.Count -ne 4){throw "Expected four bay blocks"}
+if($keys.Count -ne 8){throw "Expected eight bay blocks"}
 foreach($dir in $keys){
     $key=$dir.Name
     foreach($part in 'Server','Client','ServerComposition','ClientComposition','Binding','Model','Block','Inventory'){
@@ -121,6 +121,6 @@ foreach ($meta in Get-ChildItem "$package/Assets" -Recurse -Filter '*.meta') {
         }
     }
 }
-Write-Host "Verified 4 bay assemblies, inventories, moving parts and both caches. $warnings SDK warnings."
+Write-Host "Verified $($keys.Count) bay assemblies, inventories, moving parts and both caches. $warnings SDK warnings."
 Write-Output $project
 

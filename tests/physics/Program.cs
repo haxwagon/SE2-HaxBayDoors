@@ -1,14 +1,23 @@
 using HaxBayDoors;
 using Keen.VRage.Library.Mathematics;
 void Check(bool valid,string label){if(!valid)throw new InvalidOperationException(label);}
-Check(Bays.All.Values.Select(s=>(s.Small,s.Tools)).Distinct().Count()==4,"both bay types in both sizes");
+Check(Bays.All.Count==8 && Bays.All.Values.Select(s=>(s.Small,s.Tools,s.Short)).Distinct().Count()==8,"two lengths of both bay types in both sizes");
+Check(Bays.All.Values.SelectMany(s=>new[]{s.Housing,s.Leaf,s.Composition}).Distinct().Count()==24,"independent frame, leaf and persistence IDs");
 foreach(var spec in Bays.All.Values){
-    Check(spec.Edge==(spec.Small?6.5f/6:1.5f)&&spec.Span==(spec.Small?6.5f:9),"opening dimensions");
-    Check(Math.Abs(spec.Edge*6-spec.Span)<1e-6,"3:1 opening");
+    Check(spec.Edge==(spec.Small?6.5f/6:1.5f),"opening width");
     Check(spec.Beam==.5f,"half-meter end beams");
-    Check(spec.Span+2*spec.Beam==(spec.Small?7.5f:10),"outer frame length");
     float cube=spec.Small?2:2.5f;
-    Check(spec.Edge-cube/2>=(spec.Small?.08333f:.25f)&&spec.Span/2-1.5f*cube>=(spec.Small?.25f:.75f),"three aligned cubes");
+    Check(spec.Span+2*spec.Beam==(spec.Small?(spec.Short?5:7.5f):(spec.Short?6.5f:10)),"outer frame length");
+    float endGap=spec.Small?(spec.Short?0:.25f):(spec.Short?.25f:.75f);
+    Check(spec.Edge-cube/2>=(spec.Small?.08333f:.25f)&&spec.Span/2-(spec.Short?1:1.5f)*cube==endGap,"cube clearance");
+    if(spec.Short){
+        var standard=Bays.All.Values.Single(v=>!v.Short&&v.Tools==spec.Tools&&v.Small==spec.Small);
+        Check(spec.Span==standard.Span-(spec.Small?2.5f:3.5f),"short frame length reduction");
+        Check(spec.Edge==standard.Edge&&spec.Depth==standard.Depth&&spec.Parts==standard.Parts&&spec.Pitch==standard.Pitch,"identical cross-section");
+        Check(spec.PitHalf.Z<standard.PitHalf.Z && spec.CrewHalf.Z<standard.CrewHalf.Z,"working limits follow short span");
+        for(int i=0;i<spec.Parts;i++)foreach(var t in new[]{0f,.25f,.5f,.75f,1f})
+            Check(spec.Pose(i,t).Equals(standard.Pose(i,t)),"same leaf motion");
+    }
     Check(2*(spec.Edge+spec.RailWidth)==(spec.Small?2.5:3.5),"outer frame width");
     Check(spec.Depth==(spec.Tools?(spec.Small?2.5f:3):0),"pit depth");
     if(spec.Tools)Check(Math.Abs(spec.Parts*spec.Pitch-2*spec.Edge)<1e-6,"full shutter coverage");
@@ -25,6 +34,8 @@ foreach(var spec in Bays.All.Values){
     var a=new Vector3D(.125,-1,.125);
     var b=new Vector3D(.125,2,.125);
     Check(spec.HitClosed(a,b)<1&&spec.HitClosed(b,a)<1,"closed face from either side");
+    var pastEnd=new Vector3D(0,0,spec.Span/2+.01);
+    Check(!double.IsFinite(spec.HitClosed(a+pastEnd,b+pastEnd)),"no interaction beyond end beam");
     Check(!double.IsFinite(spec.HitClosed(a+new Vector3D(spec.Edge+.01,0,0),b+new Vector3D(spec.Edge+.01,0,0))),"no activation outside jamb");
     for(int sample=0;sample<=1000;sample++){
         float t=sample/1000f;

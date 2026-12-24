@@ -6,7 +6,9 @@ const root=path.join(__dirname,'..','Mod/HaxBayDoors/Assets');
 const read=rel=>JSON.parse(fs.readFileSync(path.join(root,rel))).$Value;
 const labels=JSON.parse(fs.readFileSync(path.join(root,'HaxBayDoors.loc-texts'),'utf8'));
 const group=read('BayDoor/BayDoor_Group.def').Guid;
-const kinds=['BayDoor','FabricationBay'].map((key,index)=>{
+const runtime=fs.readFileSync(path.join(__dirname,'../Plugin/Bays.cs'),'utf8');
+const families=['BayDoor','FabricationBay','BayDoorShort','FabricationBayShort'];
+const kinds=families.map((key,index)=>{
     const kind=read(key+'/'+key+'_Kind.def');
     assert.deepEqual(kind.BlockGroups.map(g=>g.Value),[group]);
     assert.equal(kind.OrderingPriority,index+1);
@@ -14,9 +16,10 @@ const kinds=['BayDoor','FabricationBay'].map((key,index)=>{
 });
 const sizes=['254cdfd1-5bbb-470c-b240-1810df783408','6674b26c-6e57-4469-98a2-4235ea120d96'];
 const stack=sizes.map(()=>[]);
-for (const key of ['BayDoor', 'FabricationBay', 'BayDoorSmall', 'FabricationBaySmall']) {
+const doorFootprints=new Map();
+for (const key of [...families,...families.map(k=>k+'Small')]) {
     const dir = path.join(__dirname, '..', 'Mod/HaxBayDoors/Assets', key, 'Geometry');
-    function hulls(name) {
+    function hulls(name, origin=.125) {
         const doc = JSON.parse(fs.readFileSync(path.join(dir, name + '_collision.gltf')));
         const bin = fs.readFileSync(path.join(dir, doc.buffers[0].uri));
         return doc.nodes.map(node => {
@@ -24,7 +27,7 @@ for (const key of ['BayDoor', 'FabricationBay', 'BayDoorSmall', 'FabricationBayS
             const view = doc.bufferViews[accessor.bufferView];
             return node.translation.map((centre, axis) => {
                 const points = Array.from({length: accessor.count}, (_, i) =>
-                    bin.readFloatLE(view.byteOffset + 12*i + 4*axis) + centre - .125);
+                    bin.readFloatLE(view.byteOffset + 12*i + 4*axis) + centre - origin);
                 return [Math.min(...points), Math.max(...points)].map(n=>+n.toFixed(6));
             });
         });
@@ -37,14 +40,30 @@ for (const key of ['BayDoor', 'FabricationBay', 'BayDoorSmall', 'FabricationBayS
     assert.equal(block.PlacerDefinition,placement.Guid);
     const i=sizes.indexOf(placement.SizeGroup);
     assert.equal(i,small?0:1);
-    assert.equal(block.BlockKind,kinds[fab?1:0]);
+    const short=key.includes('Short');
+    assert.equal(block.BlockKind,kinds[(short?2:0)+(fab?1:0)]);
+    const asset=name=>read(key+'/Geometry/'+name+'.model.meta').AssetID;
+    assert.ok(runtime.includes(`[new("${block.Guid}")]=new(${fab},new("${asset('Frame')}"),new("${asset('Leaf')}"),new("${def('ServerComposition').Guid}"),${small},${short})`),key+' runtime model mapping');
     stack[i].push(block.BlockKind);
     assert.equal(def('Model').Model,'{G}'+read(key+'/Geometry/'+key+'.model.meta').AssetID);
     assert.equal(def('Binding').ServerComposite,def('ServerComposition').Guid);
     assert.equal(block.UIData.Icon,'{G}'+read(key+'/'+key+'_Icon.png.meta').AssetID);
-    const edge=small?6.5/6:1.5, half=small?3.25:4.5, rail=small?1/6:.25;
-    const width=small?2.5:3.5, length=small?7.5:10, depth=small?2.5:3;
-    assert.ok(Math.abs(edge*3-half)<1e-6);
+    const edge=small?6.5/6:1.5, half=small?(short?2:3.25):(short?2.75:4.5), rail=small?1/6:.25;
+    const width=small?2.5:3.5, length=small?(short?5:7.5):(short?6.5:10), depth=small?2.5:3;
+    assert.equal(half-(short?2:3)*(small?2:2.5)/2,small?(short?0:.25):(short?.25:.75));
+    // Compare the actual rail, beam and door boundaries across each pair, ignoring pit depth.
+    const footprint=[...frame.slice(0,4),closed.at(-1)].map(([x,y,z])=>[x,z]);
+    if(fab) assert.deepEqual(footprint,doorFootprints.get(key.replace('FabricationBay','BayDoor')),key+' matches outward doors');
+    else doorFootprints.set(key,footprint);
+    const leaf=hulls('Leaf',0);
+    assert.equal(leaf.length,1);
+    assert.deepEqual(leaf[0][2],[-half+.003,half-.003],key+' moving collider length');
+    for(const part of [key,'Frame','Leaf']){
+        const model=read(key+'/Geometry/'+part+'.model');
+        const paint='PaintedMetalColorable';
+        assert.ok(model.MaterialAssignments.some(m=>m.MaterialName===paint) &&
+                  model.GeometryAssets[0].UsedMaterials.includes(paint),key+' '+part+' paintable skin');
+    }
     assert.equal(length-2*half,1,"two 0.5 m end beams");
     assert.equal((width/.5)%2,1,'one centered half-meter cell');
     for(const sign of [-1,1]){
@@ -55,14 +74,15 @@ for (const key of ['BayDoor', 'FabricationBay', 'BayDoorSmall', 'FabricationBayS
     }
     if(!small) {
         assert.equal(edge-2.5/2,.25);
-        assert.equal(half-8/2,.5);
     }
     assert.ok(labels[block.UIData.Name].endsWith((small?'2.167':'3')+' × '+half*2+' m'),key+' opening label');
     const dummies=def('Model').Dummies;
     const remaining=new Map();
     if(fab) for(const end of [-1,1]){
         // Centers and mating normals from the collision geometry of the two rails and lintels.
-        remaining.set([end*width/2,.25-depth,small?0:.25].join(),[end,0,0]);
+        for(const y of [.25-depth,.25]) for(const z of [.25-length/2,(length*2)%2?0:.25,length/2-.25]){
+            remaining.set([end*width/2,y,z].join(),[end,0,0]);
+        }
         remaining.set([0,.25,end*length/2].join(),[0,0,end]);
         remaining.set([0,.25,end*(length/2-.5)].join(),[0,0,-end]);
         remaining.set([0,0,end*(length/2-.25)].join(),[0,-1,0]);
@@ -133,6 +153,6 @@ for (const key of ['BayDoor', 'FabricationBay', 'BayDoorSmall', 'FabricationBayS
     }
     console.log('PASS', key, 'closed barrier covers opening and separate frame keeps it clear');
 }
-assert.equal(new Set(kinds).size,2);
+assert.equal(new Set(kinds).size,4);
 assert.deepEqual(stack,[kinds,kinds]);
-console.log('PASS one toolbar stack, two kinds per size, matching size pairs, switch and conveyor positions');
+console.log('PASS one toolbar stack, four kinds per size, matching size pairs, switch and conveyor positions');
