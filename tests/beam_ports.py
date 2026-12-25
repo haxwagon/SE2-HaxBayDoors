@@ -18,7 +18,7 @@ for key in ('FabricationBay','FabricationBaySmall','FabricationBayShort','Fabric
     door=key.replace('FabricationBay','BayDoor')
     d=json.loads((folder/(key+'_Model.partialdef')).read_text())['$Value']['Manipulator']['Dummies']
     ports=[entry['Value'] for entry in d['Changed'] if entry['Value']['Name'].startswith('Conveyor')]
-    assert len(ports)==18
+    assert len(ports)==20
     for mode in (key,'Frame'):
         for lod in ('','_LOD1','_LOD2'):
             door_mode=door if mode==key else 'Frame'
@@ -43,7 +43,8 @@ for key in ('FabricationBay','FabricationBaySmall','FabricationBayShort','Fabric
                 p=Vector((pos['X'],-pos['Z'],pos['Y']))
                 side=not port['Name'].startswith('ConveyorBeam')
                 if side:
-                    n=Vector((1 if pos['X']>.125 else -1,0,0))
+                    facing=-1 if port['Name'].startswith('ConveyorPost') else 1
+                    n=Vector((facing if pos['X']>.125 else -facing,0,0))
                     tangent=Vector((0,n.x,0))
                 else:
                     n=Vector((0,0,-1)) if ori['X'] else Vector((0,-1 if ori['Y'] else 1,0))
@@ -58,9 +59,13 @@ for key in ('FabricationBay','FabricationBaySmall','FabricationBayShort','Fabric
                     if not lod:
                         assert sample(p+up*(sign*.126),n)==(-.010,'BrushedMetal'),port['Name']
                         assert sample(p+up*(sign*.105)+tangent*.141,n)==(-.009,'PaintedMetalDarker'),port['Name']
-                if ori['X']:
-                    for dx in (-.6,0,.6):
-                        assert sample(p+Vector((dx,0,.5)), -n)==(0,'PaintedMetalColorable')
+            # The faces next to the shutters and the exterior door skin are smooth.
+            for end in (-1,1):
+                center=Vector((.125,-.125-end*(length/2-.25),.375))
+                for normal in (Vector((0,end,0)),Vector((0,0,1))):
+                    for dx in (-.6,-.21,0,.21,.6):
+                        p=center+normal*.25+Vector((dx,0,0))
+                        assert sample(p,normal)==(0,'PaintedMetalColorable'),(key,mode,lod,p,normal)
             if mode=='Frame':
                 # Check the corners of each supported centered load.
                 cube=2 if key.endswith('Small') else 2.5
@@ -80,8 +85,8 @@ for key in ('FabricationBay','FabricationBaySmall','FabricationBayShort','Fabric
             for end in (-1,1):
                 inv=obj.matrix_world.inverted()
                 for col in range(1,int(2*width)-1):
-                    for row in range(5):
+                    for row in range(5 if small else 6):
                         p=Vector((.125-width/2+col*.5+.25,-.125+end*(length/2+.05),.125-row*.5-.25))
                         hit=obj.ray_cast(inv@p,inv.to_3x3()@Vector((0,-end,0)),distance=.55)
                         assert not hit[0],(key,end,col,row)
-            print('PASS',key,mode,lod,'end openings, 18 port profiles and smooth exterior')
+            print('PASS',key,mode,lod,'full-height end openings, 20 ports and smooth door edges')

@@ -25,11 +25,13 @@
           "ad9bcf7f-b4bb-52d1-a263-25152aa77d69",
           "59d58b3c-3c05-5ecf-8893-cd9979048e02",
           "e5f45b75-12fb-5417-bf79-ea25c73a8084",
-          "c722a0de-9d09-500b-9159-6d4d7d151194",
           "03afd061-8ea7-54e2-aa38-79802a17324c",
           "6692acb9-038f-5ab6-8892-26a6019410e2",
-          "154699fc-76e2-5a0b-b310-a74cb398901e",
           "612e4d8f-f64e-5a6b-8146-ad3ae9b08a52",
+          "417f4815-c42c-535c-b82e-be12b99cadff",
+          "eb77a2d8-66f6-5b51-81bc-0d00a4074beb",
+          "393247ef-678c-51f0-9fe4-e470a9a3f846",
+          "8da51a10-ed0e-5b8f-bd01-28901ca0650f",
           "7454b6fa-08ac-5423-a648-c7c6555eb7ea",
           "6cd80679-43c7-5fd2-bb84-fe686b9b0453",
           "1a0f5a81-a7ef-5592-864b-eda44af13495",
@@ -420,40 +422,6 @@
             "Kind": "Insert",
             "Index": 11,
             "Value": {
-              "Name": "ConveyorBeamAOpening",
-              "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
-              "SupportingFracture": null,
-              "Transform": {
-                "Transform": {
-                  "Position": {
-                    "X": 0.125,
-                    "Y": 0.375,
-                    "Z": -1.875
-                  },
-                  "Orientation": {
-                    "X": 0,
-                    "Y": 1,
-                    "Z": 0,
-                    "W": 0
-                  }
-                },
-                "EulerHint": {
-                  "X": 0,
-                  "Y": 180,
-                  "Z": 0
-                }
-              },
-              "Scale": {
-                "X": 0.5,
-                "Y": 0.5,
-                "Z": 0.05
-              }
-            }
-          },
-          {
-            "Kind": "Insert",
-            "Index": 12,
-            "Value": {
               "Name": "ConveyorBeamAPit",
               "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
               "SupportingFracture": null,
@@ -486,7 +454,7 @@
           },
           {
             "Kind": "Insert",
-            "Index": 13,
+            "Index": 12,
             "Value": {
               "Name": "ConveyorBeamBEnd",
               "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
@@ -520,41 +488,7 @@
           },
           {
             "Kind": "Insert",
-            "Index": 14,
-            "Value": {
-              "Name": "ConveyorBeamBOpening",
-              "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
-              "SupportingFracture": null,
-              "Transform": {
-                "Transform": {
-                  "Position": {
-                    "X": 0.125,
-                    "Y": 0.375,
-                    "Z": 2.125
-                  },
-                  "Orientation": {
-                    "X": 0,
-                    "Y": 0,
-                    "Z": 0,
-                    "W": 1
-                  }
-                },
-                "EulerHint": {
-                  "X": 0,
-                  "Y": 0,
-                  "Z": 0
-                }
-              },
-              "Scale": {
-                "X": 0.5,
-                "Y": 0.5,
-                "Z": 0.05
-              }
-            }
-          },
-          {
-            "Kind": "Insert",
-            "Index": 15,
+            "Index": 13,
             "Value": {
               "Name": "ConveyorBeamBPit",
               "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
@@ -588,7 +522,143 @@
           },
           {
             "Kind": "Insert",
+            "Index": 14,
+            "Value": {
+              "Name": "ConveyorPost-1A",
+              "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
+              "SupportingFracture": null,
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": -0.625,
+                    "Y": -2.125,
+                    "Z": -2.125
+                  },
+                  "Orientation": {
+                    "X": 0,
+                    "Y": -0.70710678,
+                    "Z": 0,
+                    "W": 0.70710678
+                  }
+                },
+                "EulerHint": {
+                  "X": 0,
+                  "Y": -90,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.5,
+                "Y": 0.5,
+                "Z": 0.05
+              }
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 15,
+            "Value": {
+              "Name": "ConveyorPost-1B",
+              "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
+              "SupportingFracture": null,
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": -0.625,
+                    "Y": -2.125,
+                    "Z": 2.375
+                  },
+                  "Orientation": {
+                    "X": 0,
+                    "Y": -0.70710678,
+                    "Z": 0,
+                    "W": 0.70710678
+                  }
+                },
+                "EulerHint": {
+                  "X": 0,
+                  "Y": -90,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.5,
+                "Y": 0.5,
+                "Z": 0.05
+              }
+            }
+          },
+          {
+            "Kind": "Insert",
             "Index": 16,
+            "Value": {
+              "Name": "ConveyorPost1A",
+              "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
+              "SupportingFracture": null,
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": 0.875,
+                    "Y": -2.125,
+                    "Z": -2.125
+                  },
+                  "Orientation": {
+                    "X": 0,
+                    "Y": 0.70710678,
+                    "Z": 0,
+                    "W": 0.70710678
+                  }
+                },
+                "EulerHint": {
+                  "X": 0,
+                  "Y": 90,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.5,
+                "Y": 0.5,
+                "Z": 0.05
+              }
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 17,
+            "Value": {
+              "Name": "ConveyorPost1B",
+              "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
+              "SupportingFracture": null,
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": 0.875,
+                    "Y": -2.125,
+                    "Z": 2.375
+                  },
+                  "Orientation": {
+                    "X": 0,
+                    "Y": 0.70710678,
+                    "Z": 0,
+                    "W": 0.70710678
+                  }
+                },
+                "EulerHint": {
+                  "X": 0,
+                  "Y": 90,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.5,
+                "Y": 0.5,
+                "Z": 0.05
+              }
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 18,
             "Value": {
               "Name": "ConveyorWall-1FrontA",
               "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
@@ -622,7 +692,7 @@
           },
           {
             "Kind": "Insert",
-            "Index": 17,
+            "Index": 19,
             "Value": {
               "Name": "ConveyorWall-1FrontCenter",
               "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
@@ -656,7 +726,7 @@
           },
           {
             "Kind": "Insert",
-            "Index": 18,
+            "Index": 20,
             "Value": {
               "Name": "ConveyorWall-1FrontB",
               "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
@@ -690,7 +760,7 @@
           },
           {
             "Kind": "Insert",
-            "Index": 19,
+            "Index": 21,
             "Value": {
               "Name": "ConveyorWall-1RearA",
               "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
@@ -724,7 +794,7 @@
           },
           {
             "Kind": "Insert",
-            "Index": 20,
+            "Index": 22,
             "Value": {
               "Name": "ConveyorWall-1RearB",
               "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
@@ -758,7 +828,7 @@
           },
           {
             "Kind": "Insert",
-            "Index": 21,
+            "Index": 23,
             "Value": {
               "Name": "ConveyorWall1FrontA",
               "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
@@ -792,7 +862,7 @@
           },
           {
             "Kind": "Insert",
-            "Index": 22,
+            "Index": 24,
             "Value": {
               "Name": "ConveyorWall1FrontCenter",
               "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
@@ -826,7 +896,7 @@
           },
           {
             "Kind": "Insert",
-            "Index": 23,
+            "Index": 25,
             "Value": {
               "Name": "ConveyorWall1FrontB",
               "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
@@ -860,7 +930,7 @@
           },
           {
             "Kind": "Insert",
-            "Index": 24,
+            "Index": 26,
             "Value": {
               "Name": "ConveyorWall1RearA",
               "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
@@ -894,7 +964,7 @@
           },
           {
             "Kind": "Insert",
-            "Index": 25,
+            "Index": 27,
             "Value": {
               "Name": "ConveyorWall1RearB",
               "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",

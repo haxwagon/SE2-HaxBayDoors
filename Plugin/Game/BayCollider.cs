@@ -190,8 +190,6 @@ internal sealed class BayCollider
                     float opening=spec.EndHalfWidth;
                     foreach(float jamb in new[]{-1f,1f})
                         Rail(jamb*(spec.Edge+opening)/2,end,spec.Edge-opening,spec.Beam,depth,0);
-                    if(depth>spec.EndHeight)
-                        Rail(0,end,opening*2,spec.Beam,depth,-spec.EndHeight);
                 }
             }
             var templates=new Dictionary<Guid,IPhysicsCollider>();

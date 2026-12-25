@@ -56,7 +56,7 @@ def icon(path,parts):
 def model(mode,lod):
     v=[];f=[];m=[]
     offset=0 if mode=='leaf' else .125
-    def box(c,x,y,z,w,h,d,b=0,*,lintel=False,outer=0):
+    def box(c,x,y,z,w,h,d,b=0,*,socket_end=0,outer=0):
         a=w/2;t=d/2
         ring=[(-a,-t),(a,-t),(a,t),(-a,t)]
         # The long, shallow returns on the compact rails would leave
@@ -70,10 +70,11 @@ def model(mode,lod):
         def tri(i,j,l):
             f.append((k+i,k+j,k+l));m.append(c if lod<3 else G)
         for i in range(1,n-1):
-            if not lintel:tri(0,i,i+1)
+            if not socket_end:tri(0,i,i+1)
             tri(n,n+i+1,n+i)
         for i in range(n):
-            if lintel and i in (0,2):continue
+            # Beam sockets replace the underside and outward end, leaving the shutter face intact.
+            if socket_end and i==1+socket_end:continue
             if outer and i==(1 if outer>0 else 3):continue
             j=(i+1)%n
             tri(i,n+i,n+j);tri(i,n+j,j)
@@ -154,7 +155,7 @@ def model(mode,lod):
         f.extend([(k,k+1,k+2),(k,k+2,k+3)])
         m.extend([W,W])
     def crossbeam(end):
-        box(W,0,.25,end*(span+beam)/2,edge*2,.5,beam,lintel=True)
+        box(W,0,.25,end*(span+beam)/2,edge*2,.5,beam,socket_end=end)
         for _,(y,z),(ny,nz) in beam_ports(end,span,beam):
             def point(u,t,h):
                 return (offset+u,-offset-z+ny*t-nz*h,offset+y+nz*t+ny*h)
@@ -396,7 +397,16 @@ def model(mode,lod):
         # Additional jamb width is confined to the last 500 mm at each
         # end. Never narrow the long tool walls or the shutter aperture.
         for x,y,z,w,h,d in returns:
-            box(W,x,y,z,w,h,d,.005)
+            if lod>=3:
+                box(W,x,y,z,w,h,d)
+                continue
+            # Replace the inner face, leaving the full 0.5 m post for mounting.
+            normal=-1 if x>0 else 1
+            box(W,x,y,z,w,h,d,outer=normal)
+            def post(u,t,r):
+                return (offset+x+normal*(w/2+r),-offset-z+normal*u,offset-depth+.25+t)
+            panel(post,-.25,.25,.25,depth-.25)
+            socket(post)
     if mode=='frame' and not fab and lod==3:
         # Keep both sides of the hollow opening even in the far impostor.
         keep=[i for i in range(len(f)) if i%12<8]
@@ -437,8 +447,6 @@ for key in [base+length_tag+size_tag for length_tag in ('','Short')
             half_end=edge+rail-beam
             for side in (-1,1):
                 returns.append((side*(edge+half_end)/2,-depth/2,z,edge-half_end,depth,beam))
-            if depth>2.5:
-                returns.append((0,-(depth+2.5)/2,z,2*half_end,depth-2.5,beam))
     walls.extend(shape(*part) for part in returns)
     closed=[model('closed',i) for i in ((0,1,2,3,4) if fab else (0,1,2,4))]
     frame=[model('frame',i) for i in ((0,1,2,3,4) if fab else (0,1,3))]

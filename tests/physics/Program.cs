@@ -23,8 +23,8 @@ foreach(var spec in Bays.All.Values){
     if(spec.Tools)Check(Math.Abs(spec.Parts*spec.Pitch-2*spec.Edge)<1e-6,"full shutter coverage");
     Check(spec.PitHalf.X-spec.Edge<.001&&spec.PitHalf.Z-spec.Span*.5<.001,"bounded tools");
     if(spec.Tools){
-        Check(2*spec.EndHalfWidth==(spec.Small?1.5f:2.5f)&&spec.EndHeight==2.5f,"odd half-meter end openings");
-        Check(spec.FrameParts==(spec.Small?8:10),"stationary jamb and sill capacity");
+        Check(2*spec.EndHalfWidth==(spec.Small?1.5f:2.5f),"odd half-meter end widths");
+        Check(spec.FrameParts==8,"two rails, two beams and four posts without sills");
         double centre=spec.PitCentre.Y-.125;
         Check(Math.Abs(centre+spec.PitHalf.Y-.0001)<1e-6,"tools stop at door plane");
         Check(Math.Abs(centre-spec.PitHalf.Y+spec.Depth+.0001)<1e-6,"tools stop at rear edge");

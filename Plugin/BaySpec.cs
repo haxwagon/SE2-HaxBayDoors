@@ -10,8 +10,7 @@ internal sealed record BaySpec(bool Tools,Guid Housing,Guid Leaf,Guid Compositio
     internal float RailWidth=>(Small?1.25f:1.75f)-Edge;
     internal float Depth=>Tools?(Small?2.5f:3):0;
     internal float EndHalfWidth=>Edge+RailWidth-Beam;
-    internal float EndHeight=>2.5f;
-    internal int FrameParts=>!Tools?4:Depth>EndHeight?10:8;
+    internal int FrameParts=>Tools?8:4;
     internal Vector3D PitCentre=>new(.125,.125-Depth*.5,.125);
     internal float Pitch=>Edge/(Small?11:12);
     internal float SkinScale=>RailWidth/.25f;

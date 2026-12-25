@@ -13,7 +13,7 @@ Two rigid leaves span the clear length and meet down the centre. Each swings out
 
 ### Fabrication bay
 
-The end jambs widen to one 0.5 m cell each under the beams. This leaves 3 × 5 cells for infill on the small bay and 5 × 5 cells above a single-cell sill on the large bay. Both end frames stay outside the tool volume. A single recessed port profile serves all 18 attachment faces, with three sockets on each beam and two rows of three facing outward on each tool wall.
+The end jambs widen to one 0.5 m cell each under the beams. This leaves 3 × 5 cells for infill on the small bay and 5 × 6 cells on the large bay, open to the deck. Both end frames stay outside the tool volume. All 20 sockets use the same recessed profile. Each tool wall has six exterior sockets. Each beam has an end socket and an underside socket. Each post has one socket in its lowest cell facing the opposite post across the opening. The beam faces next to the shutters remain smooth.
 
 The working pit spans the clear opening and extends 2.5 m deep on small bays or 3 m on large bays. Leave the entire opposite face open, including collision and tool targeting. Players can mount their own deck, magnetic restraints and other hardware there. No built-in floor or clamp. Even after pressure support arrives, sealing this version will require a player-built back and ends.
 

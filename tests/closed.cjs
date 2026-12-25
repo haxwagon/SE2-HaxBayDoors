@@ -84,8 +84,10 @@ for (const key of [...families,...families.map(k=>k+'Small')]) {
             remaining.set([end*width/2,y,z].join(),[end,0,0]);
         }
         remaining.set([0,.25,end*length/2].join(),[0,0,end]);
-        remaining.set([0,.25,end*(length/2-.5)].join(),[0,0,-end]);
         remaining.set([0,0,end*(length/2-.25)].join(),[0,-1,0]);
+        for(const side of [-1,1]){
+            remaining.set([side*(width/2-.5),.25-depth,end*(length/2-.25)].join(),[-side,0,0]);
+        }
     }
     assert.equal(new Set(dummies.Keys).size,dummies.Changed.length);
     for(const [i,{Value:dummy,Index}] of dummies.Changed.entries()){
@@ -112,7 +114,7 @@ for (const key of [...families,...families.map(k=>k+'Small')]) {
         assert.equal(Math.abs(Z-.125),length/2-.75);
     }
     assert.equal(remaining.size,0,key+' missing conveyor faces');
-    const count=fab?(small?8:10):4;
+    const count=fab?8:4;
     assert.equal(closed.length, count+1);
     assert.equal(frame.length, count);
     assert.deepEqual(closed.slice(0, -1), frame);
@@ -135,7 +137,7 @@ for (const key of [...families,...families.map(k=>k+'Small')]) {
         assert.deepEqual(wall[1],[fab?-depth:0,.5]);
     }
     if(fab) {
-        const columns=small?3:5, rows=5;
+        const columns=small?3:5, rows=2*depth;
         const inside=(h,x,y,z)=>[x,y,z].every((c,i)=>h[i][0]<c&&c<h[i][1]);
         for(const end of [-1,1]) {
             for(let x=0;x<columns+2;x++)for(let y=0;y<2*depth+1;y++){

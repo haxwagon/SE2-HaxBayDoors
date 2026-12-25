@@ -15,20 +15,18 @@ def side_port_z(span,beam):
 
 def beam_ports(end,span,beam):
     """Centers in metres, before the block's 125 mm origin offset. Normal is (Y, Z)."""
-    z=end*(span/2+beam/2)
     prefix='ConveyorBeam'+('A' if end<0 else 'B')
     yield prefix+'End', (.25,end*(span/2+beam)), (0,end)
-    yield prefix+'Opening', (.25,end*span/2), (0,-end)
-    yield prefix+'Pit', (0,z), (-1,0)
+    yield prefix+'Pit', (0,end*(span+beam)/2), (-1,0)
 
 def set_beam_ports(key,model,small,short):
-    _,span,_,beam,depth=dimensions(small,short)
+    width,span,rail_width,beam,depth=dimensions(small,short)
     # Preserve the original rail and switch IDs. Rebuild the appended section
     # when deriving the smaller bay or regenerating from a previous export.
     d=model['$Value']['Manipulator']['Dummies']
     entries=d['Changed']
     first=next((i for i,e in enumerate(entries) if e['Value']['Name'].startswith('ConveyorBeam')),len(entries))
-    assert all(e['Value']['Name'].startswith(('ConveyorBeam','ConveyorWall')) for e in entries[first:])
+    assert all(e['Value']['Name'].startswith(('ConveyorBeam','ConveyorWall','ConveyorPost')) for e in entries[first:])
     del entries[first:]
     del d['Keys'][first:]
     rail=next(e['Value'] for e in entries if e['Value']['Name']=='Conveyor1')
@@ -39,6 +37,18 @@ def set_beam_ports(key,model,small,short):
             pose=dict(Position=dict(X=.125,Y=.125+y,Z=.125+z),Orientation=rotation)
             hint=dict(X=90*ny,Y=180 if nz>0 else 0,Z=0)
             port=dict(rail,Name=name,Transform=dict(Transform=pose,EulerHint=hint))
+            d['Keys'].append(sdk.identity(f'{key}/Dummies/{name}'))
+            entries.append(dict(Kind='Insert',Index=len(entries),Value=port))
+    # The inner face of each post has the same normal as the opposite outer wall.
+    opening=width/2+rail_width-beam
+    for side in (-1,1):
+        template=next(e['Value'] for e in entries if e['Value']['Name']==f'Conveyor{-side}')
+        transform=template['Transform']
+        pose=transform['Transform']
+        for end,label in ((-1,'A'),(1,'B')):
+            name=f'ConveyorPost{side}{label}'
+            position=dict(X=.125+side*opening,Y=.125-depth+.25,Z=.125+end*(span+beam)/2)
+            port=dict(template,Name=name,Transform=dict(transform,Transform=dict(pose,Position=position)))
             d['Keys'].append(sdk.identity(f'{key}/Dummies/{name}'))
             entries.append(dict(Kind='Insert',Index=len(entries),Value=port))
     # Keep the original center socket on the rear row of each wall.
@@ -62,7 +72,7 @@ def position_controls(model,small,short):
     for entry in model['$Value']['Manipulator']['Dummies']['Changed']:
         dummy=entry['Value']
         name=dummy['Name']
-        if name.startswith(('ConveyorBeam','ConveyorWall')):continue
+        if name.startswith(('ConveyorBeam','ConveyorWall','ConveyorPost')):continue
         pos=dummy['Transform']['Transform']['Position']
         side=-1 if pos['X']<.125 else 1
         if name.startswith('Conveyor'):
@@ -101,10 +111,10 @@ def generate():
             labels[prefix+'Name']=f'{title} · {large_width:g} × {large_span:g} m'
             labels[prefix+'InventoryName']=labels[prefix+'Name']+' · Components'
             labels[prefix+'Description']=f'Small: {span:g} m clear length, exact fit for two 2 m cubes. Large: {large_span:g} m clear length for two 2.5 m cubes. '+(
-                'Open ends, 18 conveyor ports and fixed welding and grinding heads. Build your own deck.' if fab else
+                'Open ends, 20 conveyor ports and fixed welding and grinding heads. Build your own deck.' if fab else
                 'Two flush panels swing outward. Leave room above the opening.')
         elif fab:
-            labels[prefix+'Description']=f'Small: {small_size} doors, 2.5 m pit, 1.5 × 2.5 m ends. Large: 3 × 9 m doors, 3 m pit, 2.5 × 2.5 m ends. Three conveyors per beam and six per tool wall. Build your own ends and back. Open fully to grind longer workpieces.'
+            labels[prefix+'Description']=f'Small: {small_size} doors, 2.5 m pit, 1.5 × 2.5 m ends. Large: 3 × 9 m doors, 3 m pit, 2.5 × 3 m ends. Two conveyors per beam, six per tool wall and one at each post base. Build your own ends and back. Open fully to grind longer workpieces.'
         else:
             labels[prefix+'Description']=f'2.5 × 7.5 m frame with a {small_size} opening, or 3.5 × 10 m frame with a 3 × 9 m opening. Allow outward swing clearance. Operate at the jamb or in the Control Panel.'
         (root/family).mkdir(exist_ok=True)

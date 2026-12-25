@@ -9,7 +9,7 @@ Single-player prototype for Space Engineers 2. Load the SDK content and plugin t
 | Large short | 3.5 × 6.5 m | 3 × 5.5 m | 3 m | 2 × 2.5 m cubes | 25 cm / 25 cm |
 | Large standard | 3.5 × 10 m | 3 × 9 m | 3 m | 3 × 2.5 m cubes | 25 cm / 75 cm |
 
-Clearance assumes fully open doors and a straight row of cubes with no protruding attachments. The small opening width is rounded. At both lengths the small fabrication bay has 1.5 × 2.5 m end openings (3 × 5 half-meter blocks). The large fabrication bay has 2.5 × 2.5 m openings (5 × 5) above a 0.5 m sill. Both keep 0.5 m end beams.
+Clearance assumes fully open doors and a straight row of cubes with no protruding attachments. The small opening width is rounded. At both lengths the small fabrication bay has 1.5 × 2.5 m end openings (3 × 5 half-meter blocks). The large fabrication bay has 2.5 × 3 m openings (5 × 6). Each end has a 0.5 m beam at the doors and stays open down to the deck.
 
 | Block | Depth | Operation | Power |
 | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Use **F** on a closed door or at a jamb to operate the doors. Press it during tr
 ## Using the fabrication bay
 
 1. Secure one separate grid in the pit. Keep other ships and people clear. The host grid and directly connected piston or rotor assemblies are protected. A separate friendly ship can still be ground down.
-2. In Survival, stock the bay with components for welding or leave room for salvage. All 18 small (0.5 m) conveyor ports share the 96-stack, 25,000 kg component inventory. Each long tool wall has two outward-facing rows of three ports. Both rows use the two corners and the center mounting cell. On even-length cell counts the center pair shares the original 0.25 m offset. Each end crossbeam has three centered ports facing the open end, the door opening and the pit. The exterior door face stays smooth. Keep attached conveyors clear of the shutter path. Creative skips component accounting.
+2. In Survival, stock the bay with components for welding or leave room for salvage. All 20 small (0.5 m) conveyor ports share the 96-stack, 25,000 kg component inventory. Each long tool wall has two outward-facing rows of three ports. Both rows use the two corners and the center mounting cell. On even-length cell counts the center pair shares the original 0.25 m offset. Each end beam has one port facing out and one facing down into the pit. The posts at each end have a pair of ports facing each other across the lowest row. Keep attached conveyors clear of the shutter path. Creative skips component accounting.
 3. Hold the doors at any position and choose **Weld** for incomplete blocks or **Grind** for salvage. The fixed wall tools work on one block at a time. Only blocks entirely inside the pit qualify. Door movement pauses work.
 4. **Fully open both doors to feed a longer grid through the bay for grinding.** At any other position the entire grid must fit. If no eligible block remains, feed the next section and select Grind again. The bay does not switch to a different grid during a job.
 5. Choose **Stop tools** before releasing restraints. If work stops for crew, ownership, power, supplies or capacity, check the block status, resolve the cause and select the tool again.
